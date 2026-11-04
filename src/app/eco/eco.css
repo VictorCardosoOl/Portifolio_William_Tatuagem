@@ -1,0 +1,311 @@
+/* 
+   ARCHITECTURE: EDITORIAL B&W ECO MODE
+   Scoped strictly to .eco-page-body & .eco-page-html
+*/
+
+@font-face {
+  font-family: 'Melodrama';
+  src: url('/eco/fonts/Melodrama/Melodrama-Variable.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.eco-page-body {
+  --color-text-main: #000000;
+  --font-sans: 'Melodrama', -apple-system, sans-serif;
+  --font-serif: 'Melodrama', -apple-system, sans-serif;
+  --app-max-width: 32rem;
+  --pill-radius: 999rem;
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  background-color: #e2dfd8;
+  font-family: var(--font-sans);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.eco-page-body *,
+.eco-page-body *::before,
+.eco-page-body *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.eco-page-html {
+  font-size: 100%;
+}
+
+.eco-page-html.lenis,
+.eco-page-html.lenis body {
+  height: auto;
+}
+
+.eco-page-html.fallback-scroll {
+  scroll-behavior: smooth;
+}
+
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: 1rem;
+  background: #000000;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 1000;
+  border-radius: 999rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.skip-link:focus {
+  transform: translateY(4rem);
+}
+
+.eco-page-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.55) 0.75px, transparent 0.75px);
+  background-size: 4px 4px;
+  opacity: 0.035;
+}
+
+.app-container {
+  width: 100%;
+  max-width: var(--app-max-width);
+  min-height: 100dvh;
+  background-color: #e2dfd8;
+  position: relative;
+  box-shadow: 0 2.5rem 6.25rem rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.anim-el {
+  visibility: hidden;
+}
+
+.mobile-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex: 1;
+  background-color: #e2dfd8;
+  position: relative;
+  z-index: 10;
+}
+
+.mobile-header {
+  position: relative;
+  width: 100%;
+  height: 42vh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 3rem; 
+  overflow: hidden;
+}
+
+.mobile-header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.mobile-header-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 80%;
+  filter: sepia(0.8) hue-rotate(340deg) saturate(2) brightness(0.7) contrast(1.2);
+}
+
+.mobile-header-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  margin-top: 0.5rem;
+}
+
+.mobile-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.25em; 
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.mobile-title {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  line-height: 0.85;
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.mobile-profile-container {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  margin-top: -165px;
+}
+
+.mobile-profile-pic {
+  width: 210px; 
+  height: 210px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  border: 6px solid #e2dfd8;
+  transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.mobile-profile-pic:hover {
+  transform: scale(1.02);
+}
+
+.mobile-profile-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.1) saturate(1.1);
+}
+
+.mobile-content-area {
+  position: relative;
+  z-index: 2;
+  padding: 0 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.mobile-social-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 0;
+  margin-top: 1.5rem;
+}
+
+.mobile-social-row a {
+  color: #000;
+  font-size: 1.6rem;
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  transition: transform 0.3s ease, color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-social-row a:hover,
+.mobile-social-row a:active {
+  color: #333;
+  background-color: transparent;
+  transform: scale(1.1);
+}
+
+.mobile-links-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+}
+
+.mobile-list-item {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  text-decoration: none;
+  color: #000;
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.mobile-list-item:hover,
+.mobile-list-item:active {
+  transform: translateX(10px);
+}
+
+.mobile-list-item:last-child {
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.item-thumb {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 1.2rem;
+  transition: transform 0.4s ease;
+}
+
+.mobile-list-item:hover .item-thumb {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-text {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.item-number {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.25);
+  margin-left: 1rem;
+}
+
+.mobile-footer {
+  width: 100%;
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 0;
+  padding-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}

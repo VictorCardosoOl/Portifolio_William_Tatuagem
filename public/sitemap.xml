@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Página Principal / Portfólio -->
+  <!-- Página Principal / Portfólio do Artista -->
   <url>
     <loc>https://wsiqueira.com/</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-10-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Hub de Links / Contato Rápido -->
+  <!-- Hub de Links / Contato e Redes Sociais -->
   <url>
     <loc>https://wsiqueira.com/eco</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-10-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

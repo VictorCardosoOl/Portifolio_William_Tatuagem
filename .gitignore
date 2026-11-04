@@ -23,6 +23,12 @@ dist-ssr
 *.sln
 *.sw?
 
-# Next.js
+# Next.js & TypeScript
 .next
 out
+*.tsbuildinfo
+
+# Local Agent & Portfolio Showcase Files
+AGENTS.md
+CLAUDE.md
+Portifolio_William_Tatuagem/
