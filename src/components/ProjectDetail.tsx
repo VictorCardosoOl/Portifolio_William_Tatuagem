@@ -158,7 +158,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-[100] bg-paper-light dark:bg-paper-dark w-full h-full overflow-y-auto overflow-x-hidden overscroll-contain"
+      className="fixed inset-0 z-[100] bg-[#F4F3F0] w-full h-full overflow-y-auto overflow-x-hidden overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-title"
@@ -166,10 +166,11 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
     >
       <div className="flex flex-col lg:flex-row w-full min-h-full relative">
         {/* LEFT PANEL: TEXT & INFO */}
-        <div className="lg:w-[35%] w-full lg:fixed lg:left-0 lg:top-0 lg:h-full bg-paper-light dark:bg-paper-dark text-ink-black dark:text-paper-light flex flex-col justify-between p-8 md:p-12 border-r border-ink-light dark:border-white/5 z-20 shrink-0">
+        <div className="lg:w-[35%] w-full lg:fixed lg:left-0 lg:top-0 lg:h-full bg-white text-[#0B0B0C] flex flex-col justify-between p-8 md:p-12 border-r border-[#0B0B0C]/10 z-20 shrink-0">
+          <div className="absolute top-0 left-0 right-0 h-[2px] rose-gradient-line" aria-hidden="true" />
           <div className="modal-text-anim flex justify-between items-start mb-12 lg:mb-0">
             <div>
-              <p className="font-sans text-[10px] tracking-[0.3em] uppercase font-bold text-ink-medium mb-2">
+              <p className="font-mono text-[10px] tracking-[0.16em] uppercase font-medium text-[#55555E] tabular-nums mb-2">
                 Exhibition 0{item.id}
               </p>
               <h2
@@ -182,20 +183,20 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
             <button
               onClick={handleClose}
               type="button"
-              className="group flex items-center gap-2 text-xs uppercase tracking-widest font-bold hover:text-ink-medium transition-colors p-2 cursor-pointer"
+              className="group flex items-center gap-2 text-xs uppercase tracking-widest font-bold hover:text-[#55555E] transition-colors p-2 min-h-[44px] cursor-pointer"
               aria-label="Fechar detalhes do projeto"
             >
-              Close{' '}
+              Fechar{' '}
               <X
                 size={20}
                 className="group-hover:rotate-90 transition-transform duration-500"
-                strokeWidth={1}
+                strokeWidth={1.25}
               />
             </button>
           </div>
 
           <div
-            className="lg:hidden modal-text-anim mb-8 text-ink-medium animate-pulse"
+            className="lg:hidden modal-text-anim mb-8 text-[#55555E] animate-pulse"
             aria-hidden="true"
           >
             <ArrowDown size={24} />
@@ -203,14 +204,14 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
 
           <div className="hidden lg:block space-y-12">
             <div className="space-y-6 modal-text-anim">
-              <div className="w-12 h-px bg-ink-black dark:bg-white mb-6"></div>
+              <div className="w-16 h-[2px] rose-gradient-line mb-6"></div>
               {item.quote && (
-                <p className="font-serif text-2xl italic leading-relaxed text-ink-dark dark:text-gray-300">
+                <p className="font-serif text-2xl italic leading-relaxed text-[#222226]">
                   {item.quote}
                 </p>
               )}
               {item.description && (
-                <p className="font-sans text-xs leading-loose uppercase tracking-widest text-ink-medium dark:text-gray-400 max-w-sm normal-case">
+                <p className="font-sans text-xs leading-loose tracking-wide text-[#55555E] max-w-sm">
                   {item.description}
                 </p>
               )}
@@ -225,9 +226,9 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
               target="_blank"
               rel="noopener noreferrer"
               data-tracking={`modal-cta-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
-              className="w-full bg-ink-black dark:bg-white text-paper-light dark:text-ink-black py-4 px-6 flex justify-between items-center group hover:bg-[#333] dark:hover:bg-[#ccc] transition-colors"
+              className="w-full bg-[#0B0B0C] text-white py-4 px-6 rounded-md flex justify-between items-center group hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all"
             >
-              <span className="font-sans text-xs font-bold uppercase tracking-[0.2em]">
+              <span className="font-sans text-xs font-semibold uppercase tracking-[0.18em]">
                 Solicitar Agendamento
               </span>
               <ArrowRight
@@ -240,13 +241,13 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
         </div>
 
         {/* RIGHT PANEL: VISUALS */}
-        <div className="lg:w-[65%] lg:ml-[35%] w-full bg-paper-warm dark:bg-[#111] pb-24 lg:pb-0">
+        <div className="lg:w-[65%] lg:ml-[35%] w-full bg-[#F4F3F0] pb-24 lg:pb-0">
           {item.gallery && item.gallery.length > 0 ? (
             <div className="p-8 md:p-12 columns-1 sm:columns-2 gap-8 space-y-8 mt-20 lg:mt-0">
               {item.gallery.map((imgUrl, idx) => (
                 <button
                   key={imgUrl + idx}
-                  className="modal-gallery-card w-full relative overflow-hidden cursor-zoom-in group outline-none block text-left break-inside-avoid shadow-2xl will-change-transform"
+                  className="modal-gallery-card w-full relative overflow-hidden cursor-zoom-in group outline-none block text-left break-inside-avoid rounded-lg border border-[#0B0B0C]/10 bg-white will-change-transform"
                   onClick={() => setActiveImage(imgUrl)}
                   type="button"
                   aria-label={`Expandir foto ${idx + 1} da galeria ${item.title}`}
@@ -260,9 +261,9 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
                     className="w-full h-auto"
                     imgClassName="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
-                    <div className="bg-white/10 backdrop-blur-md border border-white/20 px-6 py-3 rounded-full transform scale-90 group-hover:scale-100 transition-transform duration-500 shadow-xl">
-                      <span className="text-white text-xs uppercase tracking-widest font-bold">
+                  <div className="absolute inset-0 bg-[#0B0B0C]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
+                    <div className="bg-white/95 border border-[#0B0B0C]/15 px-5 py-2.5 rounded-md transform scale-95 group-hover:scale-100 transition-transform duration-500">
+                      <span className="text-[#0B0B0C] font-mono text-[11px] uppercase tracking-[0.16em] font-medium">
                         Ampliar
                       </span>
                     </div>

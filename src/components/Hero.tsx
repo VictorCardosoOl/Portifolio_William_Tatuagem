@@ -10,6 +10,7 @@ import { dispatchAppEvent } from '@/utils/events';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { RoseMicroDots } from './RoseMicroDots';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,27 +73,52 @@ const Hero: React.FC = () => {
     <header
       id="home"
       ref={containerRef}
-      className="relative min-h-[100dvh] w-full flex flex-col justify-end overflow-hidden bg-background-light dark:bg-background-dark text-primary dark:text-gray-100 transition-colors duration-500 pb-safe-bottom"
+      className="relative min-h-[100dvh] w-full flex flex-col justify-end overflow-hidden bg-[#F4F3F0] text-[#0B0B0C] pb-safe-bottom"
     >
-      {/* Decorative Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#E5E0DC] via-transparent to-transparent opacity-40 pointer-events-none"></div>
+      {/* Granular Soft-Pink Editorial Aura (Asymmetric Right) */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+        <img
+          src="/textures/hero-soft-pink-aura.jpg"
+          alt=""
+          decoding="async"
+          className="w-full h-full object-cover object-right opacity-90"
+        />
+        {/* Alabaster left veil to guarantee maximum typography contrast */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(102deg, #F4F3F0 0%, rgba(244, 243, 240, 0.90) 32%, rgba(244, 243, 240, 0.28) 64%, rgba(244, 243, 240, 0.04) 100%)',
+          }}
+        />
+        {/* Soft bottom melt into next section */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            background: 'linear-gradient(180deg, rgba(244, 243, 240, 0) 0%, #F4F3F0 100%)',
+          }}
+        />
+      </div>
 
-      {/* RIGHT SIDE: Narrative Text */}
+      {/* RIGHT SIDE: Narrative Text (Exact original layout preserved) */}
       <div
         ref={textWrapperRef}
         className="absolute top-[15%] right-[5%] md:top-[25%] md:right-[6%] z-10 w-full max-w-[280px] md:max-w-md text-right px-6 md:px-0"
       >
+        <div className="hero-anim-text flex justify-end mb-4">
+          <RoseMicroDots />
+        </div>
         <div className="overflow-hidden">
-          <p className="hero-anim-text font-sans text-sm md:text-base leading-relaxed tracking-wide font-light text-gray-800 dark:text-gray-300">
+          <p className="hero-anim-text font-sans text-sm md:text-base leading-relaxed tracking-wide font-normal text-[#0B0B0C]/85">
             {TEXTOS_GERAIS.heroTextoDescritivo}
           </p>
         </div>
-        <div className="mt-6 h-px w-1/2 bg-primary dark:bg-white ml-auto anim-line"></div>
+        <div className="mt-6 h-[2px] w-1/2 rose-gradient-line ml-auto anim-line"></div>
         <div className="hero-anim-text mt-8 flex justify-end">
           <button
             type="button"
             onClick={handleOpenBooking}
-            className="inline-flex items-center gap-2 bg-ink-black dark:bg-white text-paper-light dark:text-ink-black px-6 py-3 font-sans text-xs uppercase tracking-widest font-bold hover:bg-ink-dark transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 bg-[#0B0B0C] text-white px-6 py-3 min-h-[44px] rounded-md font-sans text-xs uppercase tracking-widest font-semibold hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
             data-tracking="hero-cta-agendamento"
           >
             Agendar Sessão
@@ -100,11 +126,11 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* MAIN TITLE: Mask Container */}
-      <div className="relative w-full overflow-hidden select-none z-0 leading-none pb-4 md:pb-0">
+      {/* MAIN TITLE: Mask Container (Exact original layout preserved) */}
+      <div className="relative w-full overflow-hidden select-none z-10 leading-none pb-4 md:pb-0">
         <h1
           ref={titleRef}
-          className="font-sans font-black text-[23vw] md:text-[24vw] tracking-tighter text-primary dark:text-white leading-[0.8] text-center w-full will-change-transform origin-bottom"
+          className="font-sans font-black text-[23vw] md:text-[24vw] tracking-tighter text-[#0B0B0C] leading-[0.8] text-center w-full will-change-transform origin-bottom"
         >
           {TEXTOS_GERAIS.heroTituloPrincipal}
         </h1>

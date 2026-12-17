@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { SectionRoseAura } from './SectionRoseAura';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -88,14 +89,15 @@ const About: React.FC = () => {
     <section
       id="about"
       ref={containerRef}
-      className="bg-paper-light dark:bg-background-dark py-16 md:py-24 px-8 md:px-12 lg:px-16 w-full overflow-hidden"
+      className="relative bg-[#F4F3F0] py-16 md:py-24 px-8 md:px-12 lg:px-16 w-full overflow-hidden"
     >
-      <div className="max-w-screen-3xl mx-auto">
+      <SectionRoseAura side="left" />
+      <div className="relative z-10 max-w-screen-3xl mx-auto">
         {/* Top Section: Text Content - Aligned to RIGHT */}
         <div className="about-text-container flex flex-col items-end text-right mb-16 md:mb-24">
           <div className="max-w-4xl 3xl:max-w-5xl">
             {/* Title Format */}
-            <h2 className="font-sans font-black text-fluid-h1 leading-[0.9] text-ink-black dark:text-white mb-8 tracking-tighter uppercase text-right">
+            <h2 className="font-sans font-black text-fluid-h1 leading-[0.9] text-[#0B0B0C] mb-8 tracking-tighter uppercase text-right">
               <span className="overflow-hidden block">
                 <span className="about-title-line block origin-top-left">{sobre.titulo}</span>
               </span>
@@ -103,10 +105,10 @@ const About: React.FC = () => {
 
             {/* Description Format - Aligned Right */}
             <div className="about-body max-w-lg mt-8 mb-10 ml-auto space-y-8">
-              <p className="font-serif text-xl md:text-2xl leading-relaxed text-ink-dark dark:text-gray-300 whitespace-pre-line">
+              <p className="font-serif text-xl md:text-2xl leading-relaxed text-[#222226] whitespace-pre-line">
                 {sobre.paragrafo1}
               </p>
-              <p className="font-serif text-xl md:text-2xl leading-relaxed text-ink-dark dark:text-gray-300 whitespace-pre-line">
+              <p className="font-serif text-xl md:text-2xl leading-relaxed text-[#222226] whitespace-pre-line">
                 {sobre.paragrafo2}
               </p>
             </div>
@@ -116,7 +118,7 @@ const About: React.FC = () => {
               <a
                 href="#processo"
                 data-tracking="about-cta-processo"
-                className="group inline-flex items-center gap-3 font-sans text-xs font-bold tracking-[0.2em] uppercase text-accent-sepia dark:text-gray-400 hover:text-ink-black dark:hover:text-white transition-colors"
+                className="group inline-flex items-center gap-3 font-mono text-xs font-medium tracking-[0.16em] uppercase text-[#55555E] hover:text-[#0B0B0C] transition-colors"
               >
                 Entenda o Processo
                 <ArrowRight
@@ -134,7 +136,7 @@ const About: React.FC = () => {
           {sobre.imagens.map((item, index) => (
             <div
               key={index}
-              className={`about-image-card aspect-[3/4] overflow-hidden w-full relative will-change-transform ${
+              className={`about-image-card aspect-[3/4] overflow-hidden w-full relative will-change-transform rounded-lg border border-[#0B0B0C]/10 ${
                 index > 0 ? 'hidden md:block' : 'block'
               }`}
             >

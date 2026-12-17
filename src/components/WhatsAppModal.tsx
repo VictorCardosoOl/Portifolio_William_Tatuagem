@@ -6,6 +6,8 @@ import { getWhatsAppUrl, TEXTOS_GERAIS } from '@/config/data';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useModalBehavior } from '@/hooks/useModalBehavior';
 import { subscribeAppEvent } from '@/utils/events';
+import { formatSanitizedTattooSize } from '@/utils/roseTheme';
+import { RoseMicroDots } from './RoseMicroDots';
 
 interface WhatsAppModalProps {
   isOpen?: boolean;
@@ -41,10 +43,10 @@ const BinaryToggleGroup: React.FC<BinaryToggleGroupProps> = ({
             type="button"
             aria-pressed={isSelected}
             onClick={() => onChange(option)}
-            className={`${paddingClass} text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+            className={`${paddingClass} text-xs font-bold uppercase tracking-wider border rounded-md transition-all cursor-pointer min-h-[40px] ${
               isSelected
-                ? 'bg-ink-black dark:bg-white text-paper-light dark:text-ink-black border-transparent shadow-sm'
-                : 'bg-transparent border-ink-black/20 dark:border-white/15 text-ink-medium dark:text-gray-400 hover:text-ink-black dark:hover:text-white'
+                ? 'bg-[#0B0B0C] text-white border-[#0B0B0C]'
+                : 'bg-white border-[#0B0B0C]/15 text-[#55555E] hover:text-[#0B0B0C] hover:border-[#0B0B0C]/30'
             }`}
           >
             {option === 'sim' ? 'Sim' : 'Não'}
@@ -80,17 +82,7 @@ const LOCAIS_CORPO = [
   'Outro local',
 ];
 
-function formatSanitizedSize(rawSize: string, isUnsure: boolean): string {
-  if (isUnsure) {
-    return 'não tenho certeza do tamanho exato ainda (preciso de ajuda para medir)';
-  }
-  const parsed = Number.parseInt(rawSize.trim(), 10);
-  if (Number.isNaN(parsed)) {
-    return 'aproximadamente 10 a 15 cm';
-  }
-  const clamped = Math.min(Math.max(parsed, 1), 120);
-  return `${clamped} cm`;
-}
+
 
 export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
   isOpen: controlledIsOpen,
@@ -141,7 +133,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const tamanhoTexto = formatSanitizedSize(tamanhoCm, semIdeiaTamanho);
+    const tamanhoTexto = formatSanitizedTattooSize(tamanhoCm, semIdeiaTamanho);
 
     const estiloTexto =
       temEstilo === 'sim'
@@ -171,7 +163,7 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
 
   return (
     <div
-      className="fixed inset-0 z-[130] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-8 animate-fadeIn"
+      className="fixed inset-0 z-[130] bg-[#0B0B0C]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 md:p-8 animate-fadeIn"
       role="dialog"
       aria-modal="true"
       aria-labelledby="whatsapp-modal-title"
@@ -179,29 +171,29 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
     >
       <div
         ref={modalRef}
-        className="relative w-full max-w-2xl max-h-[92vh] bg-paper-light dark:bg-[#141312] text-ink-black dark:text-[#E8E6E1] border border-ink-black/10 dark:border-white/10 shadow-[0_25px_70px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden outline-none rounded-sm transition-all"
+        className="relative w-full max-w-2xl max-h-[92vh] bg-[#F4F3F0] text-[#0B0B0C] border border-[#0B0B0C]/15 shadow-lg flex flex-col overflow-hidden outline-none rounded-lg transition-all"
         onClick={(e) => e.stopPropagation()}
         tabIndex={-1}
       >
-        {/* Top Accent Strip */}
-        <div className="h-1 w-full bg-gradient-to-r from-ink-black/20 via-ink-black to-ink-black/20 dark:from-white/10 dark:via-white/70 dark:to-white/10 shrink-0"></div>
+        {/* Top Accent Strip (2px Soft-Pink Gradient) */}
+        <div className="h-[2px] w-full rose-gradient-line shrink-0"></div>
 
         {/* Header Editorial */}
-        <div className="flex items-start justify-between px-6 pt-6 pb-5 md:px-10 md:pt-8 md:pb-6 border-b border-ink-black/10 dark:border-white/10 shrink-0 bg-[#F4F2EC]/60 dark:bg-[#181615]">
+        <div className="flex items-start justify-between px-6 pt-6 pb-5 md:px-10 md:pt-8 md:pb-6 border-b border-[#0B0B0C]/10 shrink-0 bg-white">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-ink-black dark:bg-white inline-block"></span>
-              <span className="font-sans text-[10px] tracking-[0.3em] uppercase font-bold text-ink-medium dark:text-gray-400">
-                {TEXTOS_GERAIS.marca} • Atendimento Exclusivo
+            <div className="flex items-center gap-2.5 mb-2">
+              <RoseMicroDots />
+              <span className="font-mono text-[10px] tracking-[0.16em] uppercase font-medium text-[#55555E]">
+                {TEXTOS_GERAIS.marca} · Atendimento Exclusivo
               </span>
             </div>
             <h2
               id="whatsapp-modal-title"
-              className="font-serif italic text-3xl sm:text-4xl font-light text-ink-black dark:text-white leading-[1.05]"
+              className="font-serif italic text-3xl sm:text-4xl font-light text-[#0B0B0C] leading-[1.05]"
             >
               Consulta de Projeto
             </h2>
-            <p className="font-sans text-xs text-ink-medium dark:text-gray-400 mt-1 font-light tracking-wide">
+            <p className="font-sans text-xs text-[#55555E] mt-1 font-normal tracking-wide">
               Responda estas breves perguntas para direcionarmos seu orçamento com precisão no
               WhatsApp.
             </p>
@@ -210,7 +202,7 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
           <button
             onClick={handleClose}
             type="button"
-            className="p-2.5 rounded-full hover:bg-ink-black/5 dark:hover:bg-white/10 transition-colors text-ink-black dark:text-white min-w-[44px] min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer"
+            className="p-2.5 rounded-md hover:bg-[#0B0B0C]/5 transition-colors text-[#0B0B0C] min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
             aria-label="Fechar formulário"
           >
             <X className="w-5 h-5" strokeWidth={1.5} />
@@ -223,15 +215,13 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
           className="px-6 py-6 md:px-10 md:py-8 overflow-y-auto space-y-7 text-sm font-sans"
         >
           {/* Card Pergunta 1: Tamanho */}
-          <div className="p-4 sm:p-5 bg-white/70 dark:bg-[#1a1917] border border-ink-black/5 dark:border-white/5 rounded-sm space-y-3">
+          <div className="p-4 sm:p-5 bg-white border border-[#0B0B0C]/10 rounded-lg space-y-3">
             <div className="flex items-center justify-between">
               <label
                 htmlFor="tattoo-size-cm"
-                className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-ink-black dark:text-white flex items-center gap-2"
+                className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#0B0B0C] flex items-center gap-2"
               >
-                <span className="font-mono text-ink-medium dark:text-gray-500 font-normal">
-                  01.
-                </span>
+                <span className="font-mono text-[#55555E] font-medium tabular-nums">01.</span>
                 Qual o tamanho aproximado da tatuagem?
               </label>
             </div>
@@ -247,10 +237,10 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
                   value={tamanhoCm}
                   disabled={semIdeiaTamanho}
                   onChange={(e) => setTamanhoCm(e.target.value)}
-                  className="w-full bg-[#FAF9F5] dark:bg-[#121110] border border-ink-black/15 dark:border-white/15 px-3.5 py-2.5 text-sm text-ink-black dark:text-white focus:outline-none focus:border-ink-black dark:focus:border-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed font-medium"
+                  className="w-full bg-[#F4F3F0] border border-[#0B0B0C]/15 rounded-md px-3.5 py-2.5 text-sm text-[#0B0B0C] placeholder:text-[#55555E] focus:outline-none focus:border-[#0B0B0C] transition-colors disabled:opacity-40 disabled:cursor-not-allowed font-medium"
                 />
                 <span
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-ink-medium dark:text-gray-400"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-medium text-[#55555E]"
                   aria-hidden="true"
                 >
                   CM
@@ -266,17 +256,17 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
                     setSemIdeiaTamanho(next);
                     if (next) setTamanhoCm('');
                   }}
-                  className={`w-full py-2.5 px-3.5 border text-xs flex items-center justify-center gap-2.5 transition-all cursor-pointer font-medium ${
+                  className={`w-full py-2.5 px-3.5 border rounded-md text-xs flex items-center justify-center gap-2.5 transition-all cursor-pointer font-medium ${
                     semIdeiaTamanho
-                      ? 'bg-ink-black text-paper-light dark:bg-white dark:text-ink-black border-transparent shadow-sm'
-                      : 'border-dashed border-ink-black/25 dark:border-white/20 text-ink-medium dark:text-gray-300 hover:border-ink-black dark:hover:border-white hover:text-ink-black dark:hover:text-white'
+                      ? 'bg-[#0B0B0C] text-white border-[#0B0B0C]'
+                      : 'border-dashed border-[#0B0B0C]/25 text-[#55555E] hover:border-[#0B0B0C] hover:text-[#0B0B0C]'
                   }`}
                 >
                   <div
                     className={`w-3.5 h-3.5 rounded-sm border flex items-center justify-center transition-colors ${
                       semIdeiaTamanho
-                        ? 'border-transparent bg-paper-light text-ink-black dark:bg-ink-black dark:text-white'
-                        : 'border-gray-400'
+                        ? 'border-transparent bg-white text-[#0B0B0C]'
+                        : 'border-[#55555E]'
                     }`}
                   >
                     {semIdeiaTamanho && <Check className="w-3 h-3 stroke-[3]" />}
@@ -288,13 +278,13 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
           </div>
 
           {/* Card Pergunta 2: Estilo */}
-          <div className="p-4 sm:p-5 bg-white/70 dark:bg-[#1a1917] border border-ink-black/5 dark:border-white/5 rounded-sm space-y-3.5">
+          <div className="p-4 sm:p-5 bg-white border border-[#0B0B0C]/10 rounded-lg space-y-3.5">
             <span
               id="label-tem-estilo"
-              className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-ink-black dark:text-white"
+              className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#0B0B0C]"
             >
-              <span className="font-mono text-ink-medium dark:text-gray-500 font-normal">02.</span>{' '}
-              Tem um estilo de tatuagem em mente?
+              <span className="font-mono text-[#55555E] font-medium tabular-nums">02.</span> Tem um
+              estilo de tatuagem em mente?
             </span>
 
             <BinaryToggleGroup
@@ -304,10 +294,10 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
             />
 
             {temEstilo === 'sim' && (
-              <div className="mt-3 pt-3 border-t border-ink-black/5 dark:border-white/5 animate-fadeIn">
+              <div className="mt-3 pt-3 border-t border-[#0B0B0C]/10 animate-fadeIn">
                 <label
                   htmlFor="tattoo-style-select"
-                  className="text-[10px] uppercase tracking-wider font-bold text-ink-medium dark:text-gray-400 block mb-1.5"
+                  className="text-[10px] uppercase tracking-wider font-bold text-[#55555E] block mb-1.5"
                 >
                   Selecione o estilo autoral desejado:
                 </label>
@@ -315,14 +305,10 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
                   id="tattoo-style-select"
                   value={estiloSelecionado}
                   onChange={(e) => setEstiloSelecionado(e.target.value)}
-                  className="w-full bg-[#FAF9F5] dark:bg-[#121110] border border-ink-black/15 dark:border-white/15 px-3.5 py-2.5 text-sm text-ink-black dark:text-white focus:outline-none focus:border-ink-black dark:focus:border-white transition-colors cursor-pointer"
+                  className="w-full bg-[#F4F3F0] border border-[#0B0B0C]/15 rounded-md px-3.5 py-2.5 text-sm text-[#0B0B0C] focus:outline-none focus:border-[#0B0B0C] transition-colors cursor-pointer"
                 >
                   {ESTILOS_DISPONIVEIS.map((estilo) => (
-                    <option
-                      key={estilo}
-                      value={estilo}
-                      className="bg-paper-light dark:bg-[#1a1917] text-ink-black dark:text-white"
-                    >
+                    <option key={estilo} value={estilo} className="bg-white text-[#0B0B0C]">
                       {estilo}
                     </option>
                   ))}
@@ -334,14 +320,12 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
           {/* Card Perguntas 3 & 4: Primeira Tatuagem + Aceita Sugestões */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Primeira Tatuagem */}
-            <div className="p-4 sm:p-5 bg-white/70 dark:bg-[#1a1917] border border-ink-black/5 dark:border-white/5 rounded-sm space-y-3">
+            <div className="p-4 sm:p-5 bg-white border border-[#0B0B0C]/10 rounded-lg space-y-3">
               <span
                 id="label-primeira-tattoo"
-                className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-ink-black dark:text-white"
+                className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#0B0B0C]"
               >
-                <span className="font-mono text-ink-medium dark:text-gray-500 font-normal">
-                  03.
-                </span>{' '}
+                <span className="font-mono text-[#55555E] font-medium tabular-nums">03.</span>{' '}
                 Primeira tatuagem?
               </span>
               <BinaryToggleGroup
@@ -353,14 +337,12 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
             </div>
 
             {/* Aceita Sugestões */}
-            <div className="p-4 sm:p-5 bg-white/70 dark:bg-[#1a1917] border border-ink-black/5 dark:border-white/5 rounded-sm space-y-3">
+            <div className="p-4 sm:p-5 bg-white border border-[#0B0B0C]/10 rounded-lg space-y-3">
               <span
                 id="label-aceita-sugestoes"
-                className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-ink-black dark:text-white"
+                className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#0B0B0C]"
               >
-                <span className="font-mono text-ink-medium dark:text-gray-500 font-normal">
-                  04.
-                </span>{' '}
+                <span className="font-mono text-[#55555E] font-medium tabular-nums">04.</span>{' '}
                 Aceita sugestões?
               </span>
               <BinaryToggleGroup
@@ -373,26 +355,22 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
           </div>
 
           {/* Card Pergunta 5: Parte do Corpo */}
-          <div className="p-4 sm:p-5 bg-white/70 dark:bg-[#1a1917] border border-ink-black/5 dark:border-white/5 rounded-sm space-y-2.5">
+          <div className="p-4 sm:p-5 bg-white border border-[#0B0B0C]/10 rounded-lg space-y-2.5">
             <label
               htmlFor="tattoo-body-placement"
-              className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-ink-black dark:text-white"
+              className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#0B0B0C]"
             >
-              <span className="font-mono text-ink-medium dark:text-gray-500 font-normal">05.</span>{' '}
-              Qual parte do corpo pretende tatuar?
+              <span className="font-mono text-[#55555E] font-medium tabular-nums">05.</span> Qual
+              parte do corpo pretende tatuar?
             </label>
             <select
               id="tattoo-body-placement"
               value={localCorpo}
               onChange={(e) => setLocalCorpo(e.target.value)}
-              className="w-full bg-[#FAF9F5] dark:bg-[#121110] border border-ink-black/15 dark:border-white/15 px-3.5 py-2.5 text-sm text-ink-black dark:text-white focus:outline-none focus:border-ink-black dark:focus:border-white transition-colors cursor-pointer"
+              className="w-full bg-[#F4F3F0] border border-[#0B0B0C]/15 rounded-md px-3.5 py-2.5 text-sm text-[#0B0B0C] focus:outline-none focus:border-[#0B0B0C] transition-colors cursor-pointer"
             >
               {LOCAIS_CORPO.map((local) => (
-                <option
-                  key={local}
-                  value={local}
-                  className="bg-paper-light dark:bg-[#1a1917] text-ink-black dark:text-white"
-                >
+                <option key={local} value={local} className="bg-white text-[#0B0B0C]">
                   {local}
                 </option>
               ))}
@@ -404,13 +382,13 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
             <button
               type="submit"
               data-tracking="whatsapp-modal-submit"
-              className="w-full py-4 px-6 bg-ink-black dark:bg-white text-paper-light dark:text-ink-black text-xs uppercase tracking-[0.2em] font-bold flex items-center justify-center gap-3 hover:opacity-90 active:scale-[0.99] transition-all min-h-[50px] focus-visible:ring-2 focus-visible:ring-amber-500 shadow-xl cursor-pointer"
+              className="w-full py-4 px-6 bg-[#0B0B0C] text-white rounded-md text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-center gap-3 hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all min-h-[50px] cursor-pointer"
             >
               <span>Prosseguir para o WhatsApp</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-            <div className="flex items-center justify-center gap-2 mt-3 text-[11px] text-ink-medium dark:text-gray-400 font-light">
-              <Compass className="w-3.5 h-3.5 text-ink-medium" />
+            <div className="flex items-center justify-center gap-2 mt-3 text-[11px] text-[#55555E] font-normal">
+              <Compass className="w-3.5 h-3.5 text-[#55555E]" />
               <span>Orçamento direto com William Siqueira em Pinheiros, SP</span>
             </div>
           </div>

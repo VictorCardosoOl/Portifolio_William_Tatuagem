@@ -129,7 +129,7 @@ const Preloader: React.FC = () => {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="preloader-curtain-fallback fixed inset-0 z-[100] w-full h-screen bg-[#111111] text-[#F4F4F0] flex flex-col justify-between p-6 md:p-12 overflow-hidden pointer-events-none will-change-transform"
+      className="preloader-curtain-fallback fixed inset-0 z-[100] w-full h-screen bg-[#F4F3F0] text-[#0B0B0C] flex flex-col justify-between p-6 md:p-12 overflow-hidden pointer-events-none will-change-transform"
     >
       {/* Top: Brand */}
       <div className="preloader-element flex justify-between items-start">
@@ -152,7 +152,7 @@ const Preloader: React.FC = () => {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="text-[#F4F4F0] opacity-0"
+            className="text-[#0B0B0C] opacity-0"
           />
         </svg>
       </div>
@@ -169,8 +169,8 @@ const Preloader: React.FC = () => {
         </div>
 
         {/* Hairline Progress Bar */}
-        <div className="w-full h-[1px] bg-white/10 relative overflow-hidden">
-          <div ref={barRef} className="absolute top-0 left-0 h-full bg-[#F4F4F0] w-0"></div>
+        <div className="w-full h-[2px] bg-[#0B0B0C]/10 relative overflow-hidden">
+          <div ref={barRef} className="absolute top-0 left-0 h-full rose-gradient-line w-0"></div>
         </div>
       </div>
     </div>

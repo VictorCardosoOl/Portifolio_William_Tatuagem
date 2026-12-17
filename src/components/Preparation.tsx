@@ -5,6 +5,8 @@ import { CUIDADOS_PRE, CUIDADOS_POS } from '@/config/data';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { RoseMicroDots } from './RoseMicroDots';
+import { SectionRoseAura } from './SectionRoseAura';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,36 +65,37 @@ const PreparationAndAftercare: React.FC = () => {
     <section
       id="cuidados"
       ref={containerRef}
-      className="w-full bg-[#fcfbf9] dark:bg-[#0f0f0f] py-14 md:py-24 lg:py-32 px-6 sm:px-8 md:px-12 lg:px-16 transition-colors duration-500 border-t border-ink-black/5 dark:border-white/5"
+      className="relative w-full bg-[#F4F3F0] py-14 md:py-24 lg:py-32 px-6 sm:px-8 md:px-12 lg:px-16 border-t border-[#0B0B0C]/10"
     >
-      <div className="max-w-screen-3xl mx-auto flex flex-col lg:flex-row gap-10 lg:gap-24">
-        {/* Esquerda: Headers e Tabs */}
+      <SectionRoseAura side="left" flipY={true} />
+      <div className="relative z-10 max-w-screen-3xl mx-auto flex flex-col lg:flex-row gap-10 lg:gap-24">
+        {/* Esquerda: Headers e Tabs (Exact original layout preserved) */}
         <div className="lg:w-5/12 flex flex-col gap-6 md:gap-8 lg:sticky lg:top-32 h-max">
           <div className="prep-anim flex items-center gap-4">
-            <div className="w-2.5 h-2.5 border border-ink-medium dark:border-white/60 rounded-full shrink-0"></div>
-            <span className="font-sans text-xs tracking-[0.3em] uppercase font-bold text-ink-medium dark:text-white/80">
-              Protocolo do Estúdio
+            <RoseMicroDots />
+            <span className="font-mono text-xs tracking-[0.16em] uppercase font-medium text-[#55555E] tabular-nums">
+              03 — Protocolo do Estúdio
             </span>
           </div>
 
-          <h2 className="prep-anim font-serif italic font-light text-4xl sm:text-5xl md:text-6xl text-ink-black dark:text-white leading-[1.1]">
+          <h2 className="prep-anim font-serif italic font-light text-4xl sm:text-5xl md:text-6xl text-[#0B0B0C] leading-[1.1]">
             O Ritual da <br /> Cicatrização
           </h2>
 
-          <p className="prep-anim font-sans text-sm md:text-base leading-relaxed tracking-wide font-light text-ink-dark/80 dark:text-gray-400 max-w-sm">
+          <p className="prep-anim font-sans text-sm md:text-base leading-relaxed tracking-wide font-light text-[#222226] max-w-sm">
             A tatuagem é uma colaboração. Metade do resultado final depende de como você respeita a
             sua tela antes e depois da sessão.
           </p>
 
-          {/* Seletor em Pílula (Segmented Control) para Mobile (< lg) */}
-          <div className="lg:hidden flex bg-[#EDEAE3] dark:bg-[#1f1f1f] p-1 rounded-full border border-ink-black/10 dark:border-white/10 mt-2">
+          {/* Seletor Segmented Control para Mobile (< lg) */}
+          <div className="lg:hidden flex bg-[#EAE8E2] p-1 rounded-md border border-[#0B0B0C]/10 mt-2">
             <button
               onClick={() => setActiveTab('pre')}
               type="button"
-              className={`flex-1 py-3 px-4 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-all duration-300 min-h-[44px] ${
+              className={`flex-1 py-3 px-4 rounded-md font-mono text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300 min-h-[44px] cursor-pointer ${
                 activeTab === 'pre'
-                  ? 'bg-ink-black dark:bg-white text-paper-light dark:text-ink-black shadow-md'
-                  : 'text-ink-medium dark:text-gray-400 hover:text-ink-black dark:hover:text-white'
+                  ? 'bg-[#0B0B0C] text-white'
+                  : 'text-[#55555E] hover:text-[#0B0B0C]'
               }`}
             >
               01. Pré-Sessão
@@ -100,10 +103,10 @@ const PreparationAndAftercare: React.FC = () => {
             <button
               onClick={() => setActiveTab('pos')}
               type="button"
-              className={`flex-1 py-3 px-4 rounded-full font-sans text-xs font-bold uppercase tracking-wider transition-all duration-300 min-h-[44px] ${
+              className={`flex-1 py-3 px-4 rounded-md font-mono text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300 min-h-[44px] cursor-pointer ${
                 activeTab === 'pos'
-                  ? 'bg-ink-black dark:bg-white text-paper-light dark:text-ink-black shadow-md'
-                  : 'text-ink-medium dark:text-gray-400 hover:text-ink-black dark:hover:text-white'
+                  ? 'bg-[#0B0B0C] text-white'
+                  : 'text-[#55555E] hover:text-[#0B0B0C]'
               }`}
             >
               02. Pós-Tatuagem
@@ -111,28 +114,28 @@ const PreparationAndAftercare: React.FC = () => {
           </div>
 
           {/* Tabs de Seleção Verticais (Exibidas no Desktop >= lg) */}
-          <div className="hidden lg:flex prep-anim flex-col">
+          <div className="hidden lg:flex prep-anim flex-col" role="tablist" aria-label="Fases do protocolo">
             <button
               onClick={() => setActiveTab('pre')}
               type="button"
+              role="tab"
+              aria-selected={activeTab === 'pre'}
               className={`relative text-left group flex items-center gap-6 py-6 border-b transition-all duration-300 min-h-[44px] cursor-pointer ${
-                activeTab === 'pre'
-                  ? 'border-ink-black dark:border-white'
-                  : 'border-ink-black/10 dark:border-white/10'
+                activeTab === 'pre' ? 'border-[#0B0B0C]' : 'border-[#0B0B0C]/15'
               }`}
             >
-              {/* Indicador de linha ativo */}
+              {/* Indicador de linha ativo (2px Soft-Pink Gradient) */}
               <div
-                className={`absolute left-[-1.5rem] top-1/2 -translate-y-1/2 w-0.5 bg-ink-black dark:bg-white transition-all duration-300 ease-out ${
-                  activeTab === 'pre' ? 'h-8 opacity-100' : 'h-0 opacity-0'
+                className={`absolute left-[-1.5rem] top-1/2 -translate-y-1/2 w-[2px] rose-gradient-rail transition-all duration-300 ease-out ${
+                  activeTab === 'pre' ? 'h-9 opacity-100' : 'h-0 opacity-0'
                 }`}
               ></div>
 
               <span
-                className={`font-sans text-[10px] md:text-xs font-bold tracking-widest transition-all duration-300 ${
+                className={`font-mono text-xs font-medium tracking-[0.16em] tabular-nums transition-all duration-300 ${
                   activeTab === 'pre'
-                    ? 'text-ink-black dark:text-white translate-x-2'
-                    : 'text-gray-400 group-hover:text-ink-medium'
+                    ? 'text-[#0B0B0C] translate-x-2'
+                    : 'text-[#55555E] group-hover:text-[#0B0B0C]'
                 }`}
               >
                 01
@@ -140,8 +143,8 @@ const PreparationAndAftercare: React.FC = () => {
               <span
                 className={`font-serif text-3xl font-light italic transition-all duration-300 ${
                   activeTab === 'pre'
-                    ? 'text-ink-black dark:text-white translate-x-2'
-                    : 'text-ink-medium/50 dark:text-gray-500 group-hover:text-ink-black dark:group-hover:text-white'
+                    ? 'text-[#0B0B0C] translate-x-2'
+                    : 'text-[#55555E] group-hover:text-[#0B0B0C]'
                 }`}
               >
                 Pré-Sessão
@@ -151,24 +154,24 @@ const PreparationAndAftercare: React.FC = () => {
             <button
               onClick={() => setActiveTab('pos')}
               type="button"
+              role="tab"
+              aria-selected={activeTab === 'pos'}
               className={`relative text-left group flex items-center gap-6 py-6 border-b transition-all duration-300 min-h-[44px] cursor-pointer ${
-                activeTab === 'pos'
-                  ? 'border-ink-black dark:border-white'
-                  : 'border-ink-black/10 dark:border-white/10'
+                activeTab === 'pos' ? 'border-[#0B0B0C]' : 'border-[#0B0B0C]/15'
               }`}
             >
-              {/* Indicador de linha ativo */}
+              {/* Indicador de linha ativo (2px Soft-Pink Gradient) */}
               <div
-                className={`absolute left-[-1.5rem] top-1/2 -translate-y-1/2 w-0.5 bg-ink-black dark:bg-white transition-all duration-300 ease-out ${
-                  activeTab === 'pos' ? 'h-8 opacity-100' : 'h-0 opacity-0'
+                className={`absolute left-[-1.5rem] top-1/2 -translate-y-1/2 w-[2px] rose-gradient-rail transition-all duration-300 ease-out ${
+                  activeTab === 'pos' ? 'h-9 opacity-100' : 'h-0 opacity-0'
                 }`}
               ></div>
 
               <span
-                className={`font-sans text-[10px] md:text-xs font-bold tracking-widest transition-all duration-300 ${
+                className={`font-mono text-xs font-medium tracking-[0.16em] tabular-nums transition-all duration-300 ${
                   activeTab === 'pos'
-                    ? 'text-ink-black dark:text-white translate-x-2'
-                    : 'text-gray-400 group-hover:text-ink-medium'
+                    ? 'text-[#0B0B0C] translate-x-2'
+                    : 'text-[#55555E] group-hover:text-[#0B0B0C]'
                 }`}
               >
                 02
@@ -176,8 +179,8 @@ const PreparationAndAftercare: React.FC = () => {
               <span
                 className={`font-serif text-3xl font-light italic transition-all duration-300 ${
                   activeTab === 'pos'
-                    ? 'text-ink-black dark:text-white translate-x-2'
-                    : 'text-ink-medium/50 dark:text-gray-500 group-hover:text-ink-black dark:group-hover:text-white'
+                    ? 'text-[#0B0B0C] translate-x-2'
+                    : 'text-[#55555E] group-hover:text-[#0B0B0C]'
                 }`}
               >
                 Pós-Tatuagem
@@ -186,15 +189,30 @@ const PreparationAndAftercare: React.FC = () => {
           </div>
         </div>
 
-        {/* Direita: Conteúdo com Altura Mínima Estável */}
+        {/* Direita: Card de Destaque com aura rosa granulada sob overlay branco translúcido */}
         <div className="lg:w-7/12 flex flex-col" ref={contentRef}>
-          <div className="w-full bg-paper-light dark:bg-[#1a1a1a] p-6 sm:p-10 md:p-16 lg:p-20 border border-ink-black/5 dark:border-white/5 relative overflow-hidden min-h-[580px] sm:min-h-[640px] md:min-h-[720px] shadow-sm rounded-sm transition-colors duration-500 flex flex-col justify-start">
+          <div className="w-full bg-white p-6 sm:p-10 md:p-16 lg:p-20 border border-[#0B0B0C]/10 relative overflow-hidden min-h-[580px] sm:min-h-[640px] md:min-h-[720px] shadow-[0_1px_0_rgba(11,11,12,0.04)] rounded-lg flex flex-col justify-start">
+            {/* Precision 2px Top Soft-Pink Gradient Accent */}
+            <div className="absolute top-0 left-0 right-0 h-[2px] rose-gradient-line z-20" aria-hidden="true" />
+
+            {/* Soft-Pink Granular Aura under Translucent White Overlay */}
+            <div className="absolute inset-0 pointer-events-none select-none z-0" aria-hidden="true">
+              <img
+                src="/textures/hero-soft-pink-aura.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-right opacity-55"
+              />
+              <div className="absolute inset-0 bg-white/75" />
+            </div>
+
             {/* Watermark Numérica */}
-            <div className="watermark-anim opacity-0 absolute -top-4 -right-2 md:-top-10 md:-right-6 text-[8rem] sm:text-[12rem] md:text-[20rem] leading-none font-serif text-ink-black dark:text-white select-none pointer-events-none font-thin italic">
+            <div className="watermark-anim opacity-0 absolute -top-4 -right-2 md:-top-10 md:-right-6 text-[8rem] sm:text-[12rem] md:text-[20rem] leading-none font-serif text-[#0B0B0C] select-none pointer-events-none font-thin italic z-[1]">
               0{activeTab === 'pre' ? '1' : '2'}
             </div>
 
-            <h3 className="tab-content-anim opacity-0 font-sans text-xs tracking-[0.25em] uppercase font-bold text-ink-black dark:text-white mb-8 md:mb-12 border-b border-ink-black/10 dark:border-white/10 pb-4 md:pb-6 relative z-10">
+            <h3 className="tab-content-anim opacity-0 font-mono text-xs tracking-[0.16em] uppercase font-medium text-[#0B0B0C] mb-8 md:mb-12 border-b border-[#0B0B0C]/10 pb-4 md:pb-6 relative z-10">
               {activeTab === 'pre'
                 ? 'A Base (Preparação da Tela)'
                 : 'O Ritual (Cicatrização e Reparo)'}
@@ -206,10 +224,10 @@ const PreparationAndAftercare: React.FC = () => {
                   key={`${activeTab}-${idx}`}
                   className="tab-content-anim opacity-0 flex gap-4 sm:gap-6 items-start"
                 >
-                  <span className="font-sans text-[9px] md:text-[10px] tracking-[0.2em] font-bold text-ink-medium/60 mt-1.5 shrink-0 w-6">
+                  <span className="font-mono text-[10px] tracking-[0.16em] font-medium text-[#55555E] tabular-nums mt-1.5 shrink-0 w-6">
                     {(idx + 1).toString().padStart(2, '0')}
                   </span>
-                  <p className="font-serif text-base sm:text-lg md:text-xl leading-relaxed text-ink-dark dark:text-gray-300 font-light">
+                  <p className="font-serif text-base sm:text-lg md:text-xl leading-relaxed text-[#222226] font-light">
                     {item}
                   </p>
                 </div>

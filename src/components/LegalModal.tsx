@@ -48,7 +48,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 md:p-8 animate-fadeIn"
+      className="fixed inset-0 z-[120] bg-[#0B0B0C]/55 backdrop-blur-sm flex items-center justify-center p-4 md:p-8 animate-fadeIn"
       role="dialog"
       aria-modal="true"
       aria-labelledby="legal-modal-title"
@@ -56,19 +56,20 @@ export const LegalModal: React.FC<LegalModalProps> = ({
     >
       <div
         ref={modalRef}
-        className="relative w-full max-w-3xl max-h-[90vh] bg-paper-light dark:bg-[#141414] text-ink-black dark:text-gray-200 border border-ink-black/10 dark:border-white/10 shadow-2xl flex flex-col overflow-hidden outline-none"
+        className="relative w-full max-w-3xl max-h-[90vh] bg-[#F4F3F0] text-[#0B0B0C] border border-[#0B0B0C]/15 rounded-lg shadow-lg flex flex-col overflow-hidden outline-none"
         onClick={(e) => e.stopPropagation()}
         tabIndex={-1}
       >
+        <div className="h-[2px] w-full rose-gradient-line shrink-0" aria-hidden="true" />
         {/* Header do Modal */}
-        <div className="flex items-center justify-between p-6 md:p-8 border-b border-ink-black/10 dark:border-white/10 shrink-0">
+        <div className="flex items-center justify-between p-6 md:p-8 border-b border-[#0B0B0C]/10 bg-white shrink-0">
           <div>
-            <span className="font-sans text-[10px] tracking-[0.3em] uppercase font-bold text-ink-medium dark:text-gray-400 block mb-1">
-              {TEXTOS_GERAIS.marca} • Transparência
+            <span className="font-mono text-[10px] tracking-[0.16em] uppercase font-medium text-[#55555E] block mb-1">
+              {TEXTOS_GERAIS.marca} · Transparência
             </span>
             <h2
               id="legal-modal-title"
-              className="font-serif italic text-2xl md:text-3xl font-light text-ink-black dark:text-white"
+              className="font-serif italic text-2xl md:text-3xl font-light text-[#0B0B0C]"
             >
               {activeTab === 'privacy'
                 ? 'Política de Privacidade & LGPD'
@@ -79,7 +80,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           <button
             onClick={handleClose}
             type="button"
-            className="p-3 rounded-full hover:bg-ink-black/5 dark:hover:bg-white/10 transition-colors text-ink-black dark:text-white min-w-[44px] min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer"
+            className="p-3 rounded-md hover:bg-[#0B0B0C]/5 transition-colors text-[#0B0B0C] min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
             aria-label="Fechar janela de termos e privacidade"
           >
             <X className="w-5 h-5" />
@@ -88,7 +89,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
         {/* Abas */}
         <div
-          className="flex border-b border-ink-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 shrink-0"
+          className="flex border-b border-[#0B0B0C]/10 bg-[#EAE8E2] shrink-0"
           role="tablist"
         >
           <button
@@ -98,8 +99,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             aria-selected={activeTab === 'privacy'}
             className={`flex-1 py-3 px-4 font-sans text-xs tracking-wider uppercase font-semibold flex items-center justify-center gap-2 transition-colors min-h-[44px] cursor-pointer ${
               activeTab === 'privacy'
-                ? 'bg-paper-light dark:bg-[#141414] text-ink-black dark:text-white border-b-2 border-ink-black dark:border-white'
-                : 'text-ink-medium dark:text-gray-400 hover:text-ink-black dark:hover:text-white'
+                ? 'bg-[#F4F3F0] text-[#0B0B0C] border-b-2 border-[#DF86A7]'
+                : 'text-[#55555E] hover:text-[#0B0B0C]'
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
@@ -112,8 +113,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             aria-selected={activeTab === 'terms'}
             className={`flex-1 py-3 px-4 font-sans text-xs tracking-wider uppercase font-semibold flex items-center justify-center gap-2 transition-colors min-h-[44px] cursor-pointer ${
               activeTab === 'terms'
-                ? 'bg-paper-light dark:bg-[#141414] text-ink-black dark:text-white border-b-2 border-ink-black dark:border-white'
-                : 'text-ink-medium dark:text-gray-400 hover:text-ink-black dark:hover:text-white'
+                ? 'bg-[#F4F3F0] text-[#0B0B0C] border-b-2 border-[#DF86A7]'
+                : 'text-[#55555E] hover:text-[#0B0B0C]'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -122,11 +123,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         </div>
 
         {/* Conteúdo com Scroll */}
-        <div className="p-6 md:p-8 overflow-y-auto space-y-6 text-sm font-sans leading-relaxed text-ink-medium dark:text-gray-300">
+        <div className="p-6 md:p-8 overflow-y-auto space-y-6 text-sm font-sans leading-relaxed text-[#55555E]">
           {activeTab === 'privacy' ? (
             <>
               <section>
-                <h3 className="font-bold text-ink-black dark:text-white mb-2">
+                <h3 className="font-bold text-[#0B0B0C] mb-2">
                   1. Compromisso com sua Privacidade
                 </h3>
                 <p>
@@ -138,7 +139,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               </section>
 
               <section>
-                <h3 className="font-bold text-ink-black dark:text-white mb-2">
+                <h3 className="font-bold text-[#0B0B0C] mb-2">
                   2. Quais dados coletamos?
                 </h3>
                 <ul className="list-disc pl-5 space-y-1">
@@ -156,16 +157,15 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               </section>
 
               <section>
-                <h3 className="font-bold text-ink-black dark:text-white mb-2">3. Uso de Cookies</h3>
+                <h3 className="font-bold text-[#0B0B0C] mb-2">3. Uso de Cookies</h3>
                 <p>
-                  Utilizamos apenas cookies essenciais para funcionamento do tema visual
-                  (claro/escuro) e preferências de consentimento, além de cookies analíticos
-                  estritamente opcionais.
+                  Utilizamos apenas cookies essenciais para funcionamento das preferências de
+                  consentimento, além de cookies analíticos estritamente opcionais.
                 </p>
               </section>
 
               <section>
-                <h3 className="font-bold text-ink-black dark:text-white mb-2">4. Seus Direitos</h3>
+                <h3 className="font-bold text-[#0B0B0C] mb-2">4. Seus Direitos</h3>
                 <p>
                   Você pode revogar o consentimento a qualquer momento limpando os dados de
                   navegação do seu navegador. Dúvidas sobre privacidade podem ser enviadas
@@ -176,7 +176,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           ) : (
             <>
               <section>
-                <h3 className="font-bold text-ink-black dark:text-white mb-2">
+                <h3 className="font-bold text-[#0B0B0C] mb-2">
                   1. Propriedade Intelectual e Autoria
                 </h3>
                 <p>
@@ -185,14 +185,14 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                   <strong>William Siqueira</strong> e protegidos pela{' '}
                   <strong>Lei de Direitos Autorais (Lei nº 9.610/1998)</strong>.
                 </p>
-                <p className="mt-2 text-red-600 dark:text-red-400 font-semibold">
+                <p className="mt-2 text-[#0B0B0C] font-semibold">
                   É expressamente proibida a cópia, reprodução, comercialização ou tatuagem não
                   autorizada de qualquer arte autoral aqui exibida.
                 </p>
               </section>
 
               <section>
-                <h3 className="font-bold text-ink-black dark:text-white mb-2">
+                <h3 className="font-bold text-[#0B0B0C] mb-2">
                   2. Agendamentos e Procedimento
                 </h3>
                 <p>
@@ -203,7 +203,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               </section>
 
               <section>
-                <h3 className="font-bold text-ink-black dark:text-white mb-2">
+                <h3 className="font-bold text-[#0B0B0C] mb-2">
                   3. Requisitos Obrigatórios
                 </h3>
                 <ul className="list-disc pl-5 space-y-1">
@@ -222,11 +222,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         </div>
 
         {/* Rodapé do Modal */}
-        <div className="p-4 md:p-6 border-t border-ink-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 flex justify-end shrink-0">
+        <div className="p-4 md:p-6 border-t border-[#0B0B0C]/10 bg-white flex justify-end shrink-0">
           <button
             onClick={handleClose}
             type="button"
-            className="px-6 py-2.5 bg-ink-black dark:bg-white text-paper-light dark:text-ink-black text-xs uppercase tracking-widest font-bold hover:opacity-90 transition-opacity min-h-[44px] focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer"
+            className="px-6 py-2.5 bg-[#0B0B0C] text-white rounded-md text-xs uppercase tracking-widest font-semibold hover:bg-[#222226] transition-colors min-h-[44px] cursor-pointer"
           >
             Entendido
           </button>

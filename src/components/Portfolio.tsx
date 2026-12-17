@@ -8,6 +8,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ProjectDetail } from './ProjectDetail';
 import { ProgressiveImage } from './ProgressiveImage';
+import { RoseMicroDots } from './RoseMicroDots';
+import { SectionRoseAura } from './SectionRoseAura';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +30,7 @@ const PortfolioItemComponent: React.FC<PortfolioItemProps> = ({ item, onClick, i
         data-tracking={`portfolio-item-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
       >
         <div
-          className={`relative overflow-hidden w-full bg-gray-200 dark:bg-gray-800 transition-all duration-700 ${isLarge ? 'aspect-[16/9]' : 'aspect-[4/5] md:aspect-[3/4]'}`}
+          className={`relative overflow-hidden w-full bg-[#EAE8E2] rounded-lg border border-[#0B0B0C]/10 group-hover:border-[#0B0B0C]/25 transition-all duration-700 ${isLarge ? 'aspect-[16/9]' : 'aspect-[4/5] md:aspect-[3/4]'}`}
         >
           <ProgressiveImage
             src={item.image}
@@ -41,22 +43,22 @@ const PortfolioItemComponent: React.FC<PortfolioItemProps> = ({ item, onClick, i
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] scale-100 group-hover:scale-105 will-change-transform"
           />
 
-          <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          <div className="absolute inset-0 bg-[#0B0B0C]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
 
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10">
-            <div className="bg-white/10 backdrop-blur-md border border-white/20 px-6 py-3 rounded-full transform scale-90 group-hover:scale-100 transition-transform duration-500">
-              <span className="text-white text-xs uppercase tracking-widest font-bold">
-                View Project
+            <div className="bg-white/95 border border-[#0B0B0C]/15 px-5 py-2.5 rounded-md transform scale-95 group-hover:scale-100 transition-transform duration-500">
+              <span className="text-[#0B0B0C] font-mono text-[11px] uppercase tracking-[0.16em] font-medium">
+                Ver Projeto
               </span>
             </div>
           </div>
         </div>
 
         <div className="mt-5 flex flex-col items-start gap-1">
-          <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-ink-medium font-bold group-hover:text-ink-black dark:group-hover:text-white transition-colors duration-300">
-            {item.placement}
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#55555E] font-medium tabular-nums group-hover:text-[#0B0B0C] transition-colors duration-300">
+            {String(item.id).padStart(2, '0')} · {item.placement}
           </span>
-          <h3 className="font-serif font-light italic text-3xl md:text-4xl text-ink-black dark:text-paper-light group-hover:translate-x-2 transition-transform duration-300 ease-out">
+          <h3 className="font-serif font-light italic text-3xl md:text-4xl text-[#0B0B0C] group-hover:translate-x-2 transition-transform duration-300 ease-out">
             {item.title}
           </h3>
         </div>
@@ -102,21 +104,28 @@ const Portfolio: React.FC = () => {
     <section
       id="work"
       ref={containerRef}
-      className="w-full bg-paper-light dark:bg-paper-dark pt-16 md:pt-20 pb-12 md:pb-16 px-8 md:px-12 lg:px-16 relative"
+      className="w-full bg-[#F4F3F0] pt-16 md:pt-20 pb-12 md:pb-16 px-8 md:px-12 lg:px-16 relative overflow-x-clip"
     >
+      {/* Alternating Organic Soft-Pink Auras across the tall Portfolio canvas */}
+      <SectionRoseAura side="left" positionClassName="inset-x-0 top-[2%] h-[40%]" />
+      <SectionRoseAura side="right" flipY={true} positionClassName="inset-x-0 bottom-[3%] h-[40%]" />
+
       {/* Title / Section Header */}
-      <div className="max-w-screen-3xl mx-auto mb-20 border-b border-ink-light dark:border-white/5 pb-6 flex flex-col md:flex-row justify-between items-end">
-        <h2 className="font-serif font-light text-fluid-h2 text-ink-black dark:text-paper-light uppercase leading-[0.85]">
+      <div className="relative z-10 max-w-screen-3xl mx-auto mb-20 border-b border-[#0B0B0C]/10 pb-6 flex flex-col md:flex-row justify-between items-end">
+        <h2 className="font-serif font-light text-fluid-h2 text-[#0B0B0C] uppercase leading-[0.85]">
           Selected <br />
-          <span className="italic font-extralight text-ink-medium">Works</span>
+          <span className="italic font-extralight text-[#55555E]">Works</span>
         </h2>
-        <p className="font-sans text-xs tracking-[0.3em] uppercase opacity-100 text-right font-bold text-ink-black mt-6 md:mt-0">
-          Galeria da Pele
-        </p>
+        <div className="flex items-center gap-3 mt-6 md:mt-0">
+          <RoseMicroDots />
+          <p className="font-mono text-xs tracking-[0.16em] uppercase text-right font-medium text-[#0B0B0C] tabular-nums">
+            01 — Galeria da Pele
+          </p>
+        </div>
       </div>
 
       {/* Asymmetric Editorial Grid */}
-      <div className="max-w-screen-3xl mx-auto flex flex-col gap-24 md:gap-36">
+      <div className="relative z-10 max-w-screen-3xl mx-auto flex flex-col gap-24 md:gap-36">
         {/* ROW 1: Wide Banner Reveal */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 lg:col-start-1">
@@ -126,10 +135,13 @@ const Portfolio: React.FC = () => {
               isLarge={true}
             />
           </div>
-          <div className="lg:col-span-3 lg:col-start-10 hidden lg:block border-l border-ink-light dark:border-white/5 pl-8 py-12">
-            <p className="font-serif italic text-lg leading-relaxed text-ink-medium dark:text-gray-400">
-              &ldquo;Traduzindo ideias para o papel, do papel para a pele&rdquo;
-            </p>
+          <div className="lg:col-span-3 lg:col-start-10 hidden lg:block bg-white border border-[#0B0B0C]/10 rounded-lg overflow-hidden">
+            <div className="h-[2px] w-full rose-gradient-line" aria-hidden="true" />
+            <div className="px-7 py-9">
+              <p className="font-serif italic text-lg leading-relaxed text-[#55555E]">
+                &ldquo;Traduzindo ideias para o papel, do papel para a pele&rdquo;
+              </p>
+            </div>
           </div>
         </div>
 

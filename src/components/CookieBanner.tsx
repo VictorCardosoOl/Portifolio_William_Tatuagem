@@ -18,7 +18,7 @@ export const CookieBanner: React.FC = () => {
         const timer = setTimeout(() => {
           setIsVisible(true);
           dispatchAppEvent('cookie-banner-visibility', { visible: true });
-        }, 1500);
+        }, 10000);
         return () => clearTimeout(timer);
       }
       if (consent === 'accepted') {
@@ -71,46 +71,45 @@ export const CookieBanner: React.FC = () => {
 
       {isVisible && (
         <div
-          className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-[70] bg-paper-light/95 dark:bg-[#141414]/95 backdrop-blur-md border border-ink-black/10 dark:border-white/10 p-5 rounded-none shadow-2xl transition-all duration-500 animate-fadeIn"
+          className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-[70] bg-white/95 border border-[#0B0B0C]/15 rounded-lg overflow-hidden shadow-md transition-all duration-500 animate-fadeIn"
           role="region"
           aria-label="Consentimento de Cookies e Privacidade"
         >
-          <div className="flex items-start gap-3.5">
-            <div className="p-2 rounded-full bg-ink-black/5 dark:bg-white/5 text-ink-black dark:text-white shrink-0 mt-0.5">
+          <div className="h-[2px] w-full rose-gradient-line" aria-hidden="true" />
+          <div className="p-5 flex items-start gap-3.5">
+            <div className="p-2 rounded-md bg-[#F4F3F0] text-[#0B0B0C] shrink-0 mt-0.5">
               <Cookie className="w-5 h-5" strokeWidth={1.5} />
             </div>
 
-            <div className="flex-1 text-xs font-sans leading-relaxed text-ink-medium dark:text-gray-300">
-              <p className="font-semibold text-ink-black dark:text-white mb-1">
-                Privacidade & Experiência
-              </p>
+            <div className="flex-1 text-xs font-sans leading-relaxed text-[#55555E]">
+              <p className="font-semibold text-[#0B0B0C] mb-1">Privacidade & Experiência</p>
               <p>
                 Utilizamos cookies analíticos opcionais para entender a navegação e aprimorar a
                 apresentação das artes autorais. Você tem controle total.
               </p>
 
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-2 flex items-center gap-2">
                 <button
                   onClick={handleOpenPrivacy}
                   type="button"
-                  className="underline hover:text-ink-black dark:hover:text-white transition-colors text-[11px] min-h-[44px] flex items-center cursor-pointer"
+                  className="underline hover:text-[#0B0B0C] transition-colors text-[11px] min-h-[44px] flex items-center cursor-pointer"
                 >
                   Saiba mais (LGPD)
                 </button>
               </div>
 
-              <div className="mt-4 flex items-center gap-2">
+              <div className="mt-3 flex items-center gap-2">
                 <button
                   onClick={() => persistConsent('accepted')}
                   type="button"
-                  className="px-4 py-2 bg-ink-black dark:bg-white text-paper-light dark:text-ink-black text-[11px] font-bold uppercase tracking-wider hover:opacity-90 transition-opacity min-h-[44px] min-w-[80px] cursor-pointer"
+                  className="px-4 py-2 bg-[#0B0B0C] text-white rounded-md text-[11px] font-semibold uppercase tracking-wider hover:bg-[#222226] transition-colors min-h-[44px] min-w-[80px] cursor-pointer"
                 >
                   Aceitar
                 </button>
                 <button
                   onClick={() => persistConsent('declined')}
                   type="button"
-                  className="px-4 py-2 border border-ink-black/20 dark:border-white/20 text-ink-black dark:text-white text-[11px] font-bold uppercase tracking-wider hover:bg-black/5 dark:hover:bg-white/5 transition-colors min-h-[44px] min-w-[80px] cursor-pointer"
+                  className="px-4 py-2 bg-white border border-[#0B0B0C]/15 text-[#0B0B0C] rounded-md text-[11px] font-semibold uppercase tracking-wider hover:border-[#0B0B0C]/35 transition-colors min-h-[44px] min-w-[80px] cursor-pointer"
                 >
                   Recusar
                 </button>
@@ -120,7 +119,7 @@ export const CookieBanner: React.FC = () => {
             <button
               onClick={() => persistConsent('declined')}
               type="button"
-              className="text-ink-medium hover:text-ink-black dark:hover:text-white p-2 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors cursor-pointer"
+              className="text-[#55555E] hover:text-[#0B0B0C] p-2 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Fechar banner de cookies"
             >
               <X className="w-4 h-4" />

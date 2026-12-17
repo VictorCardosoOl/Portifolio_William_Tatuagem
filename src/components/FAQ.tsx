@@ -7,6 +7,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { FAQItem as FAQItemType } from '@/config/types';
+import { RoseMicroDots } from './RoseMicroDots';
+import { SectionRoseAura } from './SectionRoseAura';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,16 +63,20 @@ const FAQ: React.FC = () => {
     <section
       id="faq"
       ref={containerRef}
-      className="py-16 md:py-20 px-8 md:px-12 lg:px-16 bg-[#EBE9E4] dark:bg-[#0a0a0a] transition-colors duration-1000 ease-in-out"
+      className="relative py-16 md:py-20 px-8 md:px-12 lg:px-16 bg-[#F4F3F0] border-t border-[#0B0B0C]/10 overflow-hidden"
     >
-      <div className="max-w-screen-3xl mx-auto flex flex-col gap-10 lg:gap-16">
+      <SectionRoseAura side="right" flipY={true} />
+      <div className="relative z-10 max-w-screen-3xl mx-auto flex flex-col gap-10 lg:gap-16">
         {/* CENTERED HEADER */}
         <div className="text-center flex flex-col items-center faq-sticky-content will-change-transform">
-          <h2 className="font-serif text-fluid-h2 text-ink-black dark:text-white leading-[0.85] mb-2 md:mb-8">
-            Dúvidas <span className="text-ink-medium/50 italic font-light">Frequentes</span>
+          <div className="mb-4">
+            <RoseMicroDots />
+          </div>
+          <h2 className="font-serif text-fluid-h2 text-[#0B0B0C] leading-[0.85] mb-2 md:mb-8">
+            Dúvidas <span className="text-[#55555E]/70 italic font-light">Frequentes</span>
           </h2>
 
-          <p className="hidden md:block font-sans text-sm leading-relaxed text-ink-dark dark:text-gray-400 max-w-md mb-4 font-light tracking-wide px-4">
+          <p className="hidden md:block font-sans text-sm leading-relaxed text-[#55555E] max-w-md mb-4 font-light tracking-wide px-4">
             A transparência é fundamental para um processo criativo fluido. Aqui estão as respostas
             para as questões mais comuns.
           </p>
@@ -99,7 +105,7 @@ const FAQ: React.FC = () => {
             <button
               onClick={() => setShowAllMobile(!showAllMobile)}
               type="button"
-              className="inline-flex items-center gap-2 px-6 py-3.5 border border-ink-black/20 dark:border-white/20 rounded-full font-sans text-xs uppercase tracking-widest font-bold text-ink-black dark:text-white hover:bg-ink-black hover:text-paper-light dark:hover:bg-white dark:hover:text-ink-black transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[44px] bg-white border border-[#0B0B0C]/15 rounded-md font-mono text-xs uppercase tracking-[0.14em] font-medium text-[#0B0B0C] hover:bg-[#0B0B0C] hover:text-white transition-all cursor-pointer"
             >
               {showAllMobile ? 'Ver Menos Dúvidas' : `Ver Mais Dúvidas (+${ITENS_FAQ.length - 6})`}
             </button>
@@ -124,7 +130,7 @@ const FaqAccordionItem: React.FC<FaqAccordionItemProps> = ({
   toggleAccordion,
 }) => {
   return (
-    <div className="faq-item border-b border-ink-black/10 dark:border-white/10 overflow-hidden">
+    <div className="faq-item border-b border-[#0B0B0C]/10 overflow-hidden">
       <button
         id={`faq-btn-${item.id}`}
         type="button"
@@ -137,20 +143,20 @@ const FaqAccordionItem: React.FC<FaqAccordionItemProps> = ({
         <h3
           className={`font-serif text-xl sm:text-2xl md:text-3xl transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] transform ${
             isOpen
-              ? 'text-ink-black dark:text-white translate-x-2 md:translate-x-4'
-              : 'text-ink-dark/70 dark:text-gray-500 group-hover:text-ink-black dark:group-hover:text-white group-hover:translate-x-2'
+              ? 'text-[#0B0B0C] translate-x-2 md:translate-x-4'
+              : 'text-[#222226]/75 group-hover:text-[#0B0B0C] group-hover:translate-x-2'
           }`}
         >
           {item.pergunta}
         </h3>
 
         <span
-          className={`mt-1 shrink-0 transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] text-ink-black dark:text-white ${
-            isOpen ? 'rotate-45 scale-110' : 'rotate-0 scale-100 group-hover:rotate-90'
+          className={`mt-1 shrink-0 transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] text-[#0B0B0C] ${
+            isOpen ? 'rotate-45 scale-110 text-[#DF86A7]' : 'rotate-0 scale-100 group-hover:rotate-90'
           }`}
           aria-hidden="true"
         >
-          <Plus size={24} className="md:w-7 md:h-7" strokeWidth={0.8} />
+          <Plus size={24} className="md:w-7 md:h-7" strokeWidth={0.9} />
         </span>
       </button>
 
@@ -164,7 +170,7 @@ const FaqAccordionItem: React.FC<FaqAccordionItemProps> = ({
       >
         <div className="overflow-hidden">
           <div
-            className={`font-sans text-base leading-loose text-ink-medium dark:text-gray-400 max-w-2xl pl-4 md:pl-8 border-l border-ink-black/5 dark:border-white/5 font-light transition-all duration-700 delay-100 ${
+            className={`font-sans text-base leading-loose text-[#55555E] max-w-2xl pl-4 md:pl-8 font-light transition-all duration-700 delay-100 ${
               isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
             }`}
           >
@@ -172,12 +178,13 @@ const FaqAccordionItem: React.FC<FaqAccordionItemProps> = ({
               <p className="mb-8 whitespace-pre-line">{item.resposta}</p>
 
               {item.detalhes && item.detalhes.length > 0 && (
-                <div className="pl-6 border-l-2 border-ink-black dark:border-white py-2">
+                <div className="pl-5 py-2 relative">
+                  <div className="absolute left-0 top-1 bottom-1 w-[2px] rose-gradient-rail" aria-hidden="true" />
                   <ul className="space-y-3">
                     {item.detalhes.map((detalhe, i) => (
                       <li
                         key={i}
-                        className="flex items-center gap-3 text-[10px] md:text-xs font-bold uppercase tracking-widest text-ink-black dark:text-white transition-all duration-500 ease-out"
+                        className="flex items-center gap-3 text-[10px] md:text-xs font-bold uppercase tracking-widest text-[#0B0B0C] transition-all duration-500 ease-out"
                         style={{
                           transitionDelay: isOpen ? `${200 + i * 100}ms` : '0ms',
                           opacity: isOpen ? 1 : 0,
@@ -185,7 +192,7 @@ const FaqAccordionItem: React.FC<FaqAccordionItemProps> = ({
                         }}
                       >
                         <span
-                          className="w-1.5 h-1.5 bg-ink-black dark:bg-white rounded-full"
+                          className="w-1.5 h-1.5 bg-[#DF86A7] rounded-full shrink-0"
                           aria-hidden="true"
                         ></span>
                         {detalhe}

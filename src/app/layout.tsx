@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Cormorant_Garamond, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ITENS_FAQ, WHATSAPP_PHONE } from '@/config/data';
 import AnalyticsListener from '@/components/AnalyticsListener';
@@ -26,14 +26,18 @@ const inter = Inter({
   display: 'swap',
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F5F5F0' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
-  ],
+  themeColor: '#F4F3F0',
 };
 
 export const metadata: Metadata = {
@@ -198,12 +202,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${inter.variable}`}
+      className={`${cormorant.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLdString }} />
       </head>
-      <body className="bg-paper-light dark:bg-paper-dark text-ink-black dark:text-gray-200 transition-colors duration-500 antialiased selection:bg-ink-black selection:text-paper-light dark:selection:bg-paper-light dark:selection:text-ink-black overflow-x-hidden font-sans">
+      <body className="bg-[#F4F3F0] text-[#0B0B0C] antialiased selection:bg-[#0B0B0C] selection:text-[#F4F3F0] overflow-x-clip font-sans">
         <DevConsoleSignature />
         <AnalyticsListener />
         {children}

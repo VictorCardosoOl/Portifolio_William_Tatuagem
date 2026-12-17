@@ -6,6 +6,8 @@ import { TEXTOS_GERAIS, getWhatsAppUrl } from '@/config/data';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { RoseMicroDots } from './RoseMicroDots';
+import { SectionRoseAura } from './SectionRoseAura';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,37 +59,42 @@ const FlashSection: React.FC = () => {
     <section
       id="flash"
       ref={containerRef}
-      className="bg-paper-light dark:bg-black py-16 md:py-24 px-8 md:px-12 lg:px-16 border-y border-ink-light dark:border-white/10 transition-colors duration-500"
+      className="relative bg-[#F4F3F0] py-16 md:py-24 px-8 md:px-12 lg:px-16 border-y border-[#0B0B0C]/10 overflow-hidden"
     >
-      <div className="max-w-screen-3xl mx-auto">
-        <div className="flash-header flex flex-col md:flex-row justify-between items-end mb-12 border-b border-ink-light dark:border-white/10 pb-6">
+      <SectionRoseAura side="right" flipY={true} />
+      <div className="relative z-10 max-w-screen-3xl mx-auto">
+        <div className="flash-header flex flex-col md:flex-row justify-between items-end mb-12 border-b border-[#0B0B0C]/10 pb-6">
           <div>
-            <p className="font-sans text-xs tracking-[0.3em] uppercase text-ink-medium font-bold mb-4">
-              Eventos & Agenda
-            </p>
-            <h2 className="font-serif font-light text-fluid-h2 text-ink-black dark:text-white uppercase leading-[0.8] whitespace-pre-line">
+            <div className="flex items-center gap-3 mb-4">
+              <RoseMicroDots />
+              <p className="font-mono text-xs tracking-[0.16em] uppercase text-[#55555E] font-medium tabular-nums">
+                04 — Eventos & Agenda
+              </p>
+            </div>
+            <h2 className="font-serif font-light text-fluid-h2 text-[#0B0B0C] uppercase leading-[0.8] whitespace-pre-line">
               {TEXTOS_GERAIS.tituloFlash}
             </h2>
           </div>
 
           <div className="mt-8 md:mt-0">
-            <p className="font-sans text-xs tracking-[0.2em] uppercase opacity-50 text-right font-bold">
+            <p className="font-mono text-xs tracking-[0.16em] uppercase text-[#55555E] text-right font-medium">
               Próxima Abertura: {TEXTOS_GERAIS.dataProximoEvento}
             </p>
           </div>
         </div>
 
-        <div className="flash-grid grid grid-cols-1 lg:grid-cols-2 gap-px bg-ink-light dark:bg-white/10 border border-ink-light dark:border-white/10">
+        <div className="flash-grid grid grid-cols-1 lg:grid-cols-2 gap-px bg-[#0B0B0C]/10 border border-[#0B0B0C]/10 rounded-lg overflow-hidden">
           {/* CARD 1: FLASH DAY */}
-          <div className="flash-card relative bg-paper-light dark:bg-[#121212] text-white p-8 md:p-12 flex flex-col justify-between min-h-[450px] md:min-h-[550px] overflow-hidden group">
+          <div className="flash-card relative bg-[#F4F3F0] text-white p-8 md:p-12 flex flex-col justify-between min-h-[450px] md:min-h-[550px] overflow-hidden group">
+            <div className="absolute top-0 left-0 right-0 h-[2px] rose-gradient-line z-30" aria-hidden="true" />
             <div className="absolute inset-0 z-0">
-              <div className="absolute inset-0 bg-black/55 z-10"></div>
+              <div className="absolute inset-0 bg-[#0B0B0C]/55 z-10"></div>
               <img
                 src="/Neotradicional/neotradicional-02.webp"
                 alt="Arte autoral Neotradicional para Flash Day"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-[2s]"
+                className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-[2s]"
               />
             </div>
 
@@ -99,7 +106,7 @@ const FlashSection: React.FC = () => {
             </div>
 
             <div className="relative z-20">
-              <div className="inline-flex items-center gap-3 bg-white text-black px-3 py-1.5 text-[10px] tracking-[0.25em] uppercase font-bold mb-8">
+              <div className="inline-flex items-center gap-3 bg-white text-[#0B0B0C] px-3 py-1.5 rounded-md text-[10px] tracking-[0.22em] uppercase font-bold mb-8">
                 <Zap size={10} fill="currentColor" aria-hidden="true" />
                 Flash Day
               </div>
@@ -145,7 +152,7 @@ const FlashSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-tracking="flash-cta-designs"
-                className="bg-white text-black px-5 py-3 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-gray-200 transition-colors flex items-center gap-3 group w-full md:w-auto justify-center"
+                className="bg-white text-[#0B0B0C] px-5 py-3 min-h-[44px] rounded-md text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-[#F9DCE6] hover:-translate-y-px active:scale-[0.98] transition-all flex items-center gap-3 group w-full md:w-auto justify-center whitespace-nowrap"
               >
                 Ver Designs
                 <ArrowRight
@@ -159,8 +166,9 @@ const FlashSection: React.FC = () => {
 
           {/* CARD 2: FULL DAY */}
           <div className="flash-card relative bg-[#1A1A1A] text-white p-8 md:p-12 flex flex-col justify-between min-h-[450px] md:min-h-[550px] overflow-hidden group">
+            <div className="absolute top-0 left-0 right-0 h-[2px] rose-gradient-line z-30" aria-hidden="true" />
             <div className="absolute inset-0 z-0">
-              <div className="absolute inset-0 bg-black/75 z-10"></div>
+              <div className="absolute inset-0 bg-[#0B0B0C]/72 z-10"></div>
               <img
                 src="/black-work/black-work-02.webp"
                 alt="Projeto de fechamento autoral Full Day"
@@ -171,7 +179,7 @@ const FlashSection: React.FC = () => {
             </div>
 
             <div className="relative z-20">
-              <div className="inline-flex items-center gap-3 bg-white text-black px-3 py-1.5 text-[10px] tracking-[0.25em] uppercase font-bold mb-8">
+              <div className="inline-flex items-center gap-3 bg-white text-[#0B0B0C] px-3 py-1.5 rounded-md text-[10px] tracking-[0.22em] uppercase font-bold mb-8">
                 <Crown size={10} fill="currentColor" aria-hidden="true" />
                 Experiência VIP
               </div>
@@ -215,7 +223,7 @@ const FlashSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-tracking="flash-cta-fullday"
-                className="bg-transparent border border-white text-white px-5 py-3 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-colors flex items-center gap-3 group w-full md:w-auto justify-center"
+                className="bg-transparent border border-white/80 text-white px-5 py-3 min-h-[44px] rounded-md text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-[#0B0B0C] hover:-translate-y-px active:scale-[0.98] transition-all flex items-center gap-3 group w-full md:w-auto justify-center whitespace-nowrap"
               >
                 Solicitar Orçamento
                 <ArrowRight

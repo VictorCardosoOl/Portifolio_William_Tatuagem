@@ -38,8 +38,8 @@ const Navbar: React.FC = () => {
         socialItems={socialItems}
         displaySocials={true}
         displayItemNumbering={true}
-        colors={['#1a1a1a', '#333333']}
-        accentColor="#1A1A1A"
+        colors={['#F9DCE6', '#F0B6CA']}
+        accentColor="#DF86A7"
         isFixed={true}
         closeOnClickAway={true}
       />

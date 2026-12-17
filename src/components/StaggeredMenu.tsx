@@ -2,11 +2,11 @@
 
 import React, { useRef, useState, useCallback, useEffect } from 'react';
 import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 import { useScroll } from '@/context/ScrollContext';
 import { TEXTOS_GERAIS } from '@/config/data';
 import { useSmartScroll } from '@/hooks/useSmartScroll';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { getMenuOffscreenOffset } from '@/utils/roseTheme';
 
 interface MenuItem {
   label: string;
@@ -87,7 +87,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   const { stopScroll, startScroll } = useScroll();
 
-  useGSAP(() => {
+  useEffect(() => {
     const panel = panelRef.current;
     const preContainer = preLayersRef.current;
     const plusH = plusHRef.current;
@@ -99,8 +99,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     const preLayers = preContainer ? Array.from(preContainer.querySelectorAll('.sm-prelayer')) : [];
     preLayerElsRef.current = preLayers;
 
-    const offscreen = position === 'left' ? -100 : 100;
-    gsap.set([panel, ...preLayers], { xPercent: offscreen });
+    const offscreen = getMenuOffscreenOffset(position);
+    gsap.set([panel, ...preLayers], {
+      xPercent: offscreen,
+      visibility: 'hidden',
+    });
     gsap.set(plusH, { transformOrigin: '50% 50%', rotate: 0 });
     gsap.set(plusV, { transformOrigin: '50% 50%', rotate: 90 });
     gsap.set(icon, { rotate: 0, transformOrigin: '50% 50%' });
@@ -117,12 +120,14 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     closeTweenRef.current = null;
 
     const { itemEls, numberEls, socialTitle, socialLinks } = getPanelElements(panel);
+    const offscreen = getMenuOffscreenOffset(position);
     const layerStates = layers.map((layerEl) => ({
       element: layerEl,
-      startX: Number(gsap.getProperty(layerEl, 'xPercent')),
+      startX: offscreen,
     }));
-    const panelStart = Number(gsap.getProperty(panel, 'xPercent'));
+    const panelStart = offscreen;
 
+    gsap.set([panel, ...layers], { visibility: 'visible', xPercent: offscreen });
     resetPanelElements(panel);
 
     const tl = gsap.timeline({ paused: true });
@@ -201,7 +206,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
     openTlRef.current = tl;
     return tl;
-  }, []);
+  }, [position]);
 
   const playOpen = useCallback(() => {
     if (busyRef.current) return;
@@ -228,13 +233,14 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
       const allLayers = [...layers, panel];
       closeTweenRef.current?.kill();
-      const offscreen = position === 'left' ? -100 : 100;
+      const offscreen = getMenuOffscreenOffset(position);
       closeTweenRef.current = gsap.to(allLayers, {
         xPercent: offscreen,
         duration: 0.32,
         ease: 'power3.in',
         overwrite: 'auto',
         onComplete: () => {
+          gsap.set(allLayers, { visibility: 'hidden' });
           resetPanelElements(panel);
           busyRef.current = false;
           onCompleteCallback?.();
@@ -352,7 +358,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       className={`staggered-menu-wrapper ${isFixed ? 'fixed-wrapper' : ''}`}
       style={accentColor ? ({ '--sm-accent': accentColor } as React.CSSProperties) : undefined}
       data-position={position}
-      data-open={open || undefined}
+      data-open={open ? 'true' : 'false'}
     >
       <div ref={preLayersRef} className="sm-prelayers" aria-hidden="true">
         {colors.slice(0, 4).map((layerColor, index) => (
@@ -417,8 +423,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         ref={panelRef}
         className="staggered-menu-panel"
         aria-hidden={!open}
-        inert={!open ? true : undefined}
       >
+        <div className="absolute top-0 left-0 right-0 h-[2px] rose-gradient-line" aria-hidden="true" />
         <div className="sm-panel-inner">
           <nav aria-label="Navegação principal">
             <ul
