@@ -6,6 +6,8 @@ import gsap from 'gsap';
 import Lenis from 'lenis';
 import { getWhatsAppUrl } from '@/config/data';
 import { Instagram, MessageCircle, Mail } from 'lucide-react';
+import { SectionRoseAura } from '@/components/SectionRoseAura';
+import { RoseMicroDots } from '@/components/RoseMicroDots';
 
 export default function EcoPage() {
   useEffect(() => {
@@ -66,11 +68,16 @@ export default function EcoPage() {
 
   return (
     <div className="eco-page-body">
+      {/* Ambient Granular Soft-Pink Editorial Aura on outer canvas */}
+      <SectionRoseAura side="right" positionClassName="inset-0" opacityClassName="opacity-[0.85]" />
+
       <a href="#main-content" className="skip-link">
         Pular para o conteúdo principal
       </a>
 
       <main id="main-content" className="app-container" style={{ margin: '0 auto' }}>
+        <div className="h-[2px] w-full rose-gradient-line shrink-0 relative z-20" aria-hidden="true" />
+
         {/* Hub de Links Estilo Artístico (Tatuador) */}
         <div className="mobile-layout">
           {/* Header Banner com Textos */}
@@ -94,10 +101,36 @@ export default function EcoPage() {
             </div>
           </div>
 
-          {/* Conteúdo Abaixo */}
+          {/* Conteúdo Abaixo com Aura Rosa Granulada e Ondas Suaves no Rodapé */}
           <div className="mobile-content-area">
-            {/* Lista de Links */}
-            <div className="mobile-links-list">
+            <SectionRoseAura
+              side="left"
+              flipY={true}
+              positionClassName="inset-0"
+              opacityClassName="opacity-[0.82]"
+            />
+
+            {/* Ondas horizontais rosa granuladas por trás do rodapé do Eco */}
+            <div
+              className="absolute inset-x-0 bottom-0 h-52 z-0 pointer-events-none select-none overflow-hidden"
+              style={{
+                maskImage: 'linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 52%, black 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 52%, black 100%)',
+              }}
+              aria-hidden="true"
+            >
+              <img
+                src="/textures/footer-soft-pink-waves.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-bottom opacity-90"
+              />
+            </div>
+
+            {/* Lista de Links em formato pílula */}
+            <div className="mobile-links-list relative z-10">
               <Link href="/" className="mobile-list-item anim-el">
                 <div className="item-thumb">
                   <img src="/black-work/jaguar.webp" alt="Site Oficial" />
@@ -135,15 +168,15 @@ export default function EcoPage() {
               </a>
             </div>
 
-            {/* Ícones Sociais Nativos */}
-            <div className="mobile-social-row anim-el">
+            {/* Ícones Sociais Circulares */}
+            <div className="mobile-social-row anim-el relative z-10">
               <a
                 href="https://instagram.com/wsiqueira"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram de William Siqueira"
               >
-                <Instagram size={24} strokeWidth={1.5} />
+                <Instagram size={20} strokeWidth={1.5} />
               </a>
               <a
                 href={getWhatsAppUrl('Olá, William! Gostaria de conversar sobre uma tatuagem.')}
@@ -151,15 +184,18 @@ export default function EcoPage() {
                 rel="noopener noreferrer"
                 aria-label="WhatsApp de William Siqueira"
               >
-                <MessageCircle size={24} strokeWidth={1.5} />
+                <MessageCircle size={20} strokeWidth={1.5} />
               </a>
               <a href="mailto:willtintamais@gmail.com" aria-label="E-mail de William Siqueira">
-                <Mail size={24} strokeWidth={1.5} />
+                <Mail size={20} strokeWidth={1.5} />
               </a>
             </div>
 
             {/* Copyright */}
-            <footer className="mobile-footer anim-el">
+            <footer className="mobile-footer anim-el relative z-10">
+              <div className="flex justify-center mb-2.5">
+                <RoseMicroDots />
+              </div>
               <p>
                 &copy; {new Date().getFullYear()} William Tatuagem. Todos os direitos reservados.
               </p>

@@ -19,7 +19,7 @@ const ChatWidget: React.FC = () => {
     <button
       onClick={handleOpenModal}
       type="button"
-      className={`fixed right-6 z-[60] bg-[#0B0B0C] text-white p-3.5 rounded-md border border-[#0B0B0C]/15 shadow-sm transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group min-w-[48px] min-h-[48px] flex items-center justify-center outline-none cursor-pointer ${
+      className={`fixed right-6 z-[60] bg-[#0B0B0C] text-white w-14 h-14 rounded-full border border-[#0B0B0C]/15 shadow-sm transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group flex items-center justify-center outline-none cursor-pointer ${
         cookieBannerVisible ? 'bottom-28 md:bottom-6' : 'bottom-6'
       } ${
         !isVisible

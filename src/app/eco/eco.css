@@ -1,5 +1,5 @@
 /* 
-   ARCHITECTURE: EDITORIAL B&W ECO MODE
+   ARCHITECTURE: ARCHIVAL EDITORIAL LIGHT — ECO MODE
    Scoped strictly to .eco-page-body & .eco-page-html
 */
 
@@ -12,14 +12,16 @@
 }
 
 .eco-page-body {
-  --color-text-main: #000000;
+  --color-text-main: #0b0b0c;
   --font-sans: 'Melodrama', -apple-system, sans-serif;
   --font-serif: 'Melodrama', -apple-system, sans-serif;
   --app-max-width: 32rem;
-  --pill-radius: 999rem;
+  --pill-radius: 9999px;
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 
-  background-color: #e2dfd8;
+  position: relative;
+  overflow-x: clip;
+  background-color: #f4f3f0;
   font-family: var(--font-sans);
   color: var(--color-text-main);
   line-height: 1.5;
@@ -55,11 +57,11 @@
   position: absolute;
   top: -3rem;
   left: 1rem;
-  background: #000000;
+  background: #0b0b0c;
   color: #fff;
   padding: 0.5rem 1rem;
   z-index: 1000;
-  border-radius: 999rem;
+  border-radius: 9999px;
   font-weight: 600;
   text-decoration: none;
   transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
@@ -75,20 +77,24 @@
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.55) 0.75px, transparent 0.75px);
+  background-image: radial-gradient(rgba(11, 11, 12, 0.55) 0.75px, transparent 0.75px);
   background-size: 4px 4px;
-  opacity: 0.035;
+  opacity: 0.03;
 }
 
 .app-container {
   width: 100%;
   max-width: var(--app-max-width);
   min-height: 100dvh;
-  background-color: #e2dfd8;
+  background-color: #f4f3f0;
   position: relative;
-  box-shadow: 0 2.5rem 6.25rem rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  border-left: 1px solid rgba(11, 11, 12, 0.08);
+  border-right: 1px solid rgba(11, 11, 12, 0.08);
+  box-shadow: 0 2.5rem 6.25rem rgba(11, 11, 12, 0.08);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .anim-el {
@@ -100,7 +106,7 @@
   flex-direction: column;
   width: 100%;
   flex: 1;
-  background-color: #e2dfd8;
+  background-color: #f4f3f0;
   position: relative;
   z-index: 10;
 }
@@ -114,7 +120,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: 3rem; 
+  padding-top: 3rem;
   overflow: hidden;
 }
 
@@ -147,7 +153,7 @@
   font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.25em; 
+  letter-spacing: 0.25em;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
   opacity: 0.9;
@@ -161,7 +167,7 @@
   display: flex;
   flex-direction: column;
   color: #fff;
-  text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .mobile-profile-container {
@@ -173,12 +179,12 @@
 }
 
 .mobile-profile-pic {
-  width: 210px; 
+  width: 210px;
   height: 210px;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-  border: 6px solid #e2dfd8;
+  box-shadow: 0 15px 35px rgba(11, 11, 12, 0.16);
+  border: 6px solid #f4f3f0;
   transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
@@ -196,30 +202,31 @@
 .mobile-content-area {
   position: relative;
   z-index: 2;
-  padding: 0 1.5rem 1rem;
+  padding: 1.25rem 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   flex: 1;
   justify-content: center;
+  overflow: hidden;
 }
 
 .mobile-social-row {
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.25rem;
   margin-bottom: 0;
   margin-top: 1.5rem;
 }
 
 .mobile-social-row a {
-  color: #000;
-  font-size: 1.6rem;
-  width: auto;
-  height: auto;
-  border: none;
-  border-radius: 0;
-  transition: transform 0.3s ease, color 0.3s;
+  color: #0b0b0c;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(11, 11, 12, 0.14);
+  background-color: rgba(255, 255, 255, 0.82);
+  border-radius: 9999px;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -227,48 +234,52 @@
 
 .mobile-social-row a:hover,
 .mobile-social-row a:active {
-  color: #333;
-  background-color: transparent;
-  transform: scale(1.1);
+  color: #ffffff;
+  background-color: #0b0b0c;
+  border-color: #0b0b0c;
+  transform: translateY(-2px);
 }
 
 .mobile-links-list {
   width: 100%;
   display: flex;
   flex-direction: column;
+  gap: 0.75rem;
   margin-top: 0;
 }
 
 .mobile-list-item {
   display: flex;
   align-items: center;
-  padding: 0.7rem 0;
-  border-top: 1px solid rgba(0,0,0,0.1);
+  padding: 0.45rem 1.25rem 0.45rem 0.5rem;
+  border: 1px solid rgba(11, 11, 12, 0.12);
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.80);
   text-decoration: none;
-  color: #000;
-  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  color: #0b0b0c;
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .mobile-list-item:hover,
 .mobile-list-item:active {
-  transform: translateX(10px);
-}
-
-.mobile-list-item:last-child {
-  border-bottom: 1px solid rgba(0,0,0,0.1);
+  transform: translateX(6px);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(11, 11, 12, 0.28);
 }
 
 .item-thumb {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
   overflow: hidden;
-  margin-right: 1.2rem;
+  margin-right: 1rem;
+  flex-shrink: 0;
+  border: 1px solid rgba(11, 11, 12, 0.1);
   transition: transform 0.4s ease;
 }
 
 .mobile-list-item:hover .item-thumb {
-  transform: scale(1.1) rotate(-5deg);
+  transform: scale(1.06) rotate(-4deg);
 }
 
 .item-thumb img {
@@ -281,18 +292,18 @@
   flex: 1;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .item-number {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 300;
   font-style: italic;
-  color: rgba(0, 0, 0, 0.25);
-  margin-left: 1rem;
+  color: rgba(11, 11, 12, 0.35);
+  margin-left: 0.75rem;
 }
 
 .mobile-footer {
@@ -300,11 +311,11 @@
   text-align: center;
   margin-top: 2rem;
   padding-top: 0;
-  padding-bottom: 2rem;
+  padding-bottom: 1.75rem;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: rgba(0, 0, 0, 1);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b0b0c;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   line-height: 1.5;

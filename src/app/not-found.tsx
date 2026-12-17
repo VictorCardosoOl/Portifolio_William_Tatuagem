@@ -21,7 +21,7 @@ export default function NotFound() {
         <div className="flex flex-col md:flex-row gap-4">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-ink-black text-white px-8 py-4 font-sans text-xs uppercase tracking-widest font-bold hover:bg-ink-hover transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-ink-black text-white px-8 py-4 font-sans text-xs uppercase tracking-widest font-bold hover:bg-ink-hover transition-colors whitespace-nowrap"
           >
             Voltar para o início
           </Link>
@@ -29,7 +29,7 @@ export default function NotFound() {
             href={getWhatsAppUrl('Olá, encontrei um link quebrado no seu site.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-md border border-ink-black/25 text-ink-black px-8 py-4 font-sans text-xs uppercase tracking-widest font-bold hover:border-ink-black hover:bg-ink-black hover:text-white transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-ink-black/25 text-ink-black px-8 py-4 font-sans text-xs uppercase tracking-widest font-bold hover:border-ink-black hover:bg-ink-black hover:text-white transition-colors whitespace-nowrap"
           >
             Reportar Erro (WhatsApp)
           </a>

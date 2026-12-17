@@ -137,7 +137,7 @@ const Footer: React.FC = () => {
                   <span className="font-serif italic text-2xl text-[#0B0B0C]">
                     Agendar Visita
                   </span>
-                  <div className="w-10 h-10 rounded-md border border-[#0B0B0C]/20 bg-white/70 flex items-center justify-center group-hover:bg-[#0B0B0C] group-hover:text-white transition-all duration-300">
+                  <div className="w-10 h-10 rounded-full border border-[#0B0B0C]/20 bg-white/70 flex items-center justify-center group-hover:bg-[#0B0B0C] group-hover:text-white transition-all duration-300">
                     <ArrowUpRight size={18} aria-hidden="true" />
                   </div>
                 </button>

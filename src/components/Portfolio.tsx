@@ -46,7 +46,7 @@ const PortfolioItemComponent: React.FC<PortfolioItemProps> = ({ item, onClick, i
           <div className="absolute inset-0 bg-[#0B0B0C]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
 
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10">
-            <div className="bg-white/95 border border-[#0B0B0C]/15 px-5 py-2.5 rounded-md transform scale-95 group-hover:scale-100 transition-transform duration-500">
+            <div className="bg-white/95 border border-[#0B0B0C]/15 px-5 py-2.5 rounded-full transform scale-95 group-hover:scale-100 transition-transform duration-500">
               <span className="text-[#0B0B0C] font-mono text-[11px] uppercase tracking-[0.16em] font-medium">
                 Ver Projeto
               </span>

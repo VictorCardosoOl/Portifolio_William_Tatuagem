@@ -118,7 +118,7 @@ const Hero: React.FC = () => {
           <button
             type="button"
             onClick={handleOpenBooking}
-            className="inline-flex items-center gap-2 bg-[#0B0B0C] text-white px-6 py-3 min-h-[44px] rounded-md font-sans text-xs uppercase tracking-widest font-semibold hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-2 bg-[#0B0B0C] text-white px-7 py-3 min-h-[44px] rounded-full font-sans text-xs uppercase tracking-widest font-semibold hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
             data-tracking="hero-cta-agendamento"
           >
             Agendar Sessão

@@ -183,7 +183,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
             <button
               onClick={handleClose}
               type="button"
-              className="group flex items-center gap-2 text-xs uppercase tracking-widest font-bold hover:text-[#55555E] transition-colors p-2 min-h-[44px] cursor-pointer"
+              className="group flex items-center gap-2 text-xs uppercase tracking-widest font-bold hover:text-[#55555E] hover:bg-[#0B0B0C]/5 transition-colors px-4 py-2 rounded-full min-h-[44px] cursor-pointer"
               aria-label="Fechar detalhes do projeto"
             >
               Fechar{' '}
@@ -226,7 +226,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
               target="_blank"
               rel="noopener noreferrer"
               data-tracking={`modal-cta-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
-              className="w-full bg-[#0B0B0C] text-white py-4 px-6 rounded-md flex justify-between items-center group hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all"
+              className="w-full bg-[#0B0B0C] text-white py-4 px-7 rounded-full flex justify-between items-center group hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all"
             >
               <span className="font-sans text-xs font-semibold uppercase tracking-[0.18em]">
                 Solicitar Agendamento
@@ -262,7 +262,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
                     imgClassName="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-[#0B0B0C]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
-                    <div className="bg-white/95 border border-[#0B0B0C]/15 px-5 py-2.5 rounded-md transform scale-95 group-hover:scale-100 transition-transform duration-500">
+                    <div className="bg-white/95 border border-[#0B0B0C]/15 px-5 py-2.5 rounded-full transform scale-95 group-hover:scale-100 transition-transform duration-500">
                       <span className="text-[#0B0B0C] font-mono text-[11px] uppercase tracking-[0.16em] font-medium">
                         Ampliar
                       </span>

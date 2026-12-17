@@ -102,14 +102,14 @@ export const CookieBanner: React.FC = () => {
                 <button
                   onClick={() => persistConsent('accepted')}
                   type="button"
-                  className="px-4 py-2 bg-[#0B0B0C] text-white rounded-md text-[11px] font-semibold uppercase tracking-wider hover:bg-[#222226] transition-colors min-h-[44px] min-w-[80px] cursor-pointer"
+                  className="px-5 py-2 bg-[#0B0B0C] text-white rounded-full text-[11px] font-semibold uppercase tracking-wider hover:bg-[#222226] transition-colors min-h-[44px] min-w-[88px] cursor-pointer"
                 >
                   Aceitar
                 </button>
                 <button
                   onClick={() => persistConsent('declined')}
                   type="button"
-                  className="px-4 py-2 bg-white border border-[#0B0B0C]/15 text-[#0B0B0C] rounded-md text-[11px] font-semibold uppercase tracking-wider hover:border-[#0B0B0C]/35 transition-colors min-h-[44px] min-w-[80px] cursor-pointer"
+                  className="px-5 py-2 bg-white border border-[#0B0B0C]/15 text-[#0B0B0C] rounded-full text-[11px] font-semibold uppercase tracking-wider hover:border-[#0B0B0C]/35 transition-colors min-h-[44px] min-w-[88px] cursor-pointer"
                 >
                   Recusar
                 </button>
@@ -119,7 +119,7 @@ export const CookieBanner: React.FC = () => {
             <button
               onClick={() => persistConsent('declined')}
               type="button"
-              className="text-[#55555E] hover:text-[#0B0B0C] p-2 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors cursor-pointer"
+              className="text-[#55555E] hover:text-[#0B0B0C] hover:bg-[#0B0B0C]/5 rounded-full w-11 h-11 flex items-center justify-center transition-colors cursor-pointer shrink-0"
               aria-label="Fechar banner de cookies"
             >
               <X className="w-4 h-4" />

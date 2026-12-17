@@ -105,7 +105,7 @@ const FAQ: React.FC = () => {
             <button
               onClick={() => setShowAllMobile(!showAllMobile)}
               type="button"
-              className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[44px] bg-white border border-[#0B0B0C]/15 rounded-md font-mono text-xs uppercase tracking-[0.14em] font-medium text-[#0B0B0C] hover:bg-[#0B0B0C] hover:text-white transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[44px] bg-white border border-[#0B0B0C]/15 rounded-full font-mono text-xs uppercase tracking-[0.14em] font-medium text-[#0B0B0C] hover:bg-[#0B0B0C] hover:text-white transition-all cursor-pointer"
             >
               {showAllMobile ? 'Ver Menos Dúvidas' : `Ver Mais Dúvidas (+${ITENS_FAQ.length - 6})`}
             </button>

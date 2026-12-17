@@ -43,7 +43,7 @@ const BinaryToggleGroup: React.FC<BinaryToggleGroupProps> = ({
             type="button"
             aria-pressed={isSelected}
             onClick={() => onChange(option)}
-            className={`${paddingClass} text-xs font-bold uppercase tracking-wider border rounded-md transition-all cursor-pointer min-h-[40px] ${
+            className={`${paddingClass} text-xs font-bold uppercase tracking-wider border rounded-full transition-all cursor-pointer min-h-[40px] ${
               isSelected
                 ? 'bg-[#0B0B0C] text-white border-[#0B0B0C]'
                 : 'bg-white border-[#0B0B0C]/15 text-[#55555E] hover:text-[#0B0B0C] hover:border-[#0B0B0C]/30'
@@ -202,7 +202,7 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
           <button
             onClick={handleClose}
             type="button"
-            className="p-2.5 rounded-md hover:bg-[#0B0B0C]/5 transition-colors text-[#0B0B0C] min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+            className="w-11 h-11 rounded-full hover:bg-[#0B0B0C]/5 transition-colors text-[#0B0B0C] flex items-center justify-center cursor-pointer"
             aria-label="Fechar formulário"
           >
             <X className="w-5 h-5" strokeWidth={1.5} />
@@ -256,7 +256,7 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
                     setSemIdeiaTamanho(next);
                     if (next) setTamanhoCm('');
                   }}
-                  className={`w-full py-2.5 px-3.5 border rounded-md text-xs flex items-center justify-center gap-2.5 transition-all cursor-pointer font-medium ${
+                  className={`w-full py-2.5 px-4 border rounded-full text-xs flex items-center justify-center gap-2.5 transition-all cursor-pointer font-medium ${
                     semIdeiaTamanho
                       ? 'bg-[#0B0B0C] text-white border-[#0B0B0C]'
                       : 'border-dashed border-[#0B0B0C]/25 text-[#55555E] hover:border-[#0B0B0C] hover:text-[#0B0B0C]'
@@ -382,7 +382,7 @@ Como está sua disponibilidade de agenda para darmos andamento?`;
             <button
               type="submit"
               data-tracking="whatsapp-modal-submit"
-              className="w-full py-4 px-6 bg-[#0B0B0C] text-white rounded-md text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-center gap-3 hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all min-h-[50px] cursor-pointer"
+              className="w-full py-4 px-7 bg-[#0B0B0C] text-white rounded-full text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-center gap-3 hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all min-h-[50px] cursor-pointer"
             >
               <span>Prosseguir para o WhatsApp</span>
               <ArrowRight className="w-4 h-4" />

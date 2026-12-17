@@ -152,7 +152,7 @@ const FlashSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-tracking="flash-cta-designs"
-                className="bg-white text-[#0B0B0C] px-5 py-3 min-h-[44px] rounded-md text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-[#F9DCE6] hover:-translate-y-px active:scale-[0.98] transition-all flex items-center gap-3 group w-full md:w-auto justify-center whitespace-nowrap"
+                className="bg-white text-[#0B0B0C] px-6 py-3 min-h-[44px] rounded-full text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-[#F9DCE6] hover:-translate-y-px active:scale-[0.98] transition-all flex items-center gap-3 group w-full md:w-auto justify-center whitespace-nowrap"
               >
                 Ver Designs
                 <ArrowRight
@@ -223,7 +223,7 @@ const FlashSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-tracking="flash-cta-fullday"
-                className="bg-transparent border border-white/80 text-white px-5 py-3 min-h-[44px] rounded-md text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-[#0B0B0C] hover:-translate-y-px active:scale-[0.98] transition-all flex items-center gap-3 group w-full md:w-auto justify-center whitespace-nowrap"
+                className="bg-transparent border border-white/80 text-white px-6 py-3 min-h-[44px] rounded-full text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-[#0B0B0C] hover:-translate-y-px active:scale-[0.98] transition-all flex items-center gap-3 group w-full md:w-auto justify-center whitespace-nowrap"
               >
                 Solicitar Orçamento
                 <ArrowRight

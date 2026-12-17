@@ -80,7 +80,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           <button
             onClick={handleClose}
             type="button"
-            className="p-3 rounded-md hover:bg-[#0B0B0C]/5 transition-colors text-[#0B0B0C] min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+            className="w-11 h-11 rounded-full hover:bg-[#0B0B0C]/5 transition-colors text-[#0B0B0C] flex items-center justify-center cursor-pointer"
             aria-label="Fechar janela de termos e privacidade"
           >
             <X className="w-5 h-5" />
@@ -226,7 +226,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           <button
             onClick={handleClose}
             type="button"
-            className="px-6 py-2.5 bg-[#0B0B0C] text-white rounded-md text-xs uppercase tracking-widest font-semibold hover:bg-[#222226] transition-colors min-h-[44px] cursor-pointer"
+            className="px-7 py-2.5 bg-[#0B0B0C] text-white rounded-full text-xs uppercase tracking-widest font-semibold hover:bg-[#222226] transition-colors min-h-[44px] cursor-pointer"
           >
             Entendido
           </button>

@@ -88,11 +88,11 @@ const PreparationAndAftercare: React.FC = () => {
           </p>
 
           {/* Seletor Segmented Control para Mobile (< lg) */}
-          <div className="lg:hidden flex bg-[#EAE8E2] p-1 rounded-md border border-[#0B0B0C]/10 mt-2">
+          <div className="lg:hidden flex bg-[#EAE8E2] p-1 rounded-full border border-[#0B0B0C]/10 mt-2">
             <button
               onClick={() => setActiveTab('pre')}
               type="button"
-              className={`flex-1 py-3 px-4 rounded-md font-mono text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300 min-h-[44px] cursor-pointer ${
+              className={`flex-1 py-3 px-4 rounded-full font-mono text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300 min-h-[44px] cursor-pointer ${
                 activeTab === 'pre'
                   ? 'bg-[#0B0B0C] text-white'
                   : 'text-[#55555E] hover:text-[#0B0B0C]'
@@ -103,7 +103,7 @@ const PreparationAndAftercare: React.FC = () => {
             <button
               onClick={() => setActiveTab('pos')}
               type="button"
-              className={`flex-1 py-3 px-4 rounded-md font-mono text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300 min-h-[44px] cursor-pointer ${
+              className={`flex-1 py-3 px-4 rounded-full font-mono text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300 min-h-[44px] cursor-pointer ${
                 activeTab === 'pos'
                   ? 'bg-[#0B0B0C] text-white'
                   : 'text-[#55555E] hover:text-[#0B0B0C]'
