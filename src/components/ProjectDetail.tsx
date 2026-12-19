@@ -7,14 +7,17 @@ import { PortfolioItem } from '@/config/types';
 import { X, ArrowRight, ArrowDown } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import Lenis from 'lenis';
 import { useScroll } from '@/context/ScrollContext';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { Lightbox } from './Lightbox';
 import { ProgressiveImage } from './ProgressiveImage';
 import { SectionRoseAura } from './SectionRoseAura';
 import { RoseMicroDots } from './RoseMicroDots';
+import { Magnetic } from './ui/Magnetic';
 import { useGalleryNavigation } from '@/hooks/useGalleryNavigation';
 import { computeForwardedScrollTop, shouldForwardLeftPanelWheel } from '@/utils/galleryScroll';
+import { LENIS_MODAL_CONFIG, lenisExponentialEasing } from '@/utils/motionTokens';
 
 interface ProjectDetailProps {
   item: PortfolioItem;
@@ -25,6 +28,8 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
   const containerRef = useRef<HTMLDivElement>(null);
   const leftPanelRef = useRef<HTMLDivElement>(null);
   const rightScrollRef = useRef<HTMLDivElement>(null);
+  const rightContentRef = useRef<HTMLDivElement>(null);
+  const modalLenisRef = useRef<Lenis | null>(null);
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const { stopScroll, startScroll } = useScroll();
 
@@ -46,14 +51,49 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
     };
   }, [stopScroll, startScroll]);
 
-  // Reset right gallery scroll position when switching item
+  // Isolated Lenis smooth scroll on the right gallery image stream (initialized 300ms after entrance)
   useEffect(() => {
-    if (rightScrollRef.current) {
-      rightScrollRef.current.scrollTop = 0;
-    }
-    if (containerRef.current) {
-      containerRef.current.scrollTop = 0;
-    }
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = 0;
+    const timer = window.setTimeout(() => {
+      const isDesktop = window.innerWidth >= 1024;
+      const wrapper = isDesktop ? rightScrollRef.current : containerRef.current;
+      const content = isDesktop
+        ? rightContentRef.current
+        : (containerRef.current?.firstElementChild as HTMLElement | null);
+
+      if (!wrapper || !content) return;
+
+      const instance = new Lenis({
+        wrapper,
+        content,
+        ...LENIS_MODAL_CONFIG,
+        easing: lenisExponentialEasing,
+      });
+
+      modalLenisRef.current = instance;
+
+      const raf = (time: number) => {
+        instance.raf(time);
+        rafId = window.requestAnimationFrame(raf);
+      };
+      rafId = window.requestAnimationFrame(raf);
+    }, 300);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(rafId);
+      modalLenisRef.current?.destroy();
+      modalLenisRef.current = null;
+    };
+  }, [item.id]);
+
+  // Reset scroll position when switching item
+  useEffect(() => {
+    if (rightScrollRef.current) rightScrollRef.current.scrollTop = 0;
+    if (containerRef.current) containerRef.current.scrollTop = 0;
   }, [item.id]);
 
   // Smooth clip-path entrance without leaving transform traps on the modal root
@@ -73,7 +113,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
         {
           clipPath: 'inset(0% 0% 0% 0%)',
           duration: 0.75,
-          ease: 'power3.out',
+          ease: 'power4.out',
           onComplete: () => {
             if (containerRef.current) {
               containerRef.current.style.clipPath = '';
@@ -86,7 +126,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
       tl.fromTo(
         '.modal-text-anim',
         { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: 'power2.out' },
+        { y: 0, opacity: 1, duration: 0.65, stagger: 0.05, ease: 'power3.out' },
         '-=0.5'
       );
 
@@ -97,9 +137,9 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.65,
+          duration: 0.7,
           stagger: 0.05,
-          ease: 'power2.out',
+          ease: 'power3.out',
           clearProps: 'transform,opacity',
         },
         '-=0.45'
@@ -108,6 +148,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
     { scope: containerRef }
   );
 
+  // Forward desktop mousewheel over fixed left column to right gallery stream cleanly
   useEffect(() => {
     const leftEl = leftPanelRef.current;
     if (!leftEl) return;
@@ -127,12 +168,17 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
         })
       ) {
         e.preventDefault();
-        rightEl.scrollTop = computeForwardedScrollTop({
-          currentScrollTop: rightEl.scrollTop,
+        const nextTop = computeForwardedScrollTop({
+          currentScrollTop: modalLenisRef.current?.targetScroll ?? rightEl.scrollTop,
           scrollHeight: rightEl.scrollHeight,
           clientHeight: rightEl.clientHeight,
           deltaY: e.deltaY,
         });
+        if (modalLenisRef.current) {
+          modalLenisRef.current.scrollTo(nextTop, { duration: 0.5 });
+        } else {
+          rightEl.scrollTop = nextTop;
+        }
       }
     };
 
@@ -155,24 +201,26 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
       y: 12,
       duration: 0.3,
       stagger: 0.025,
-      ease: 'power2.in',
+      ease: 'power3.in',
     });
 
     tl.to(
       containerRef.current,
       {
         clipPath: 'inset(0% 0% 100% 0%)',
-        duration: 0.5,
-        ease: 'power3.inOut',
+        duration: 0.45,
+        ease: 'power4.inOut',
       },
       '-=0.12'
     );
   }, [onClose]);
 
+  const galleryImages = item.gallery && item.gallery.length > 0 ? item.gallery : [item.image];
+
   const { handleNextImage, handlePrevImage } = useGalleryNavigation({
     activeImage,
     setActiveImage,
-    gallery: item.gallery || [item.image],
+    gallery: galleryImages,
     onClose: handleClose,
   });
 
@@ -218,19 +266,22 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
                 {item.title}
               </h2>
             </div>
-            <button
-              onClick={handleClose}
-              type="button"
-              className="group inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#0B0B0C] bg-white/80 hover:bg-white border border-[#0B0B0C]/12 hover:border-[#0B0B0C]/25 transition-all px-4 py-2 rounded-full min-h-[44px] shrink-0 cursor-pointer"
-              aria-label="Fechar detalhes do projeto"
-            >
-              Fechar
-              <X
-                size={18}
-                className="group-hover:rotate-90 transition-transform duration-500"
-                strokeWidth={1.4}
-              />
-            </button>
+
+            <Magnetic strength={0.25}>
+              <button
+                onClick={handleClose}
+                type="button"
+                className="group inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#0B0B0C] bg-white/80 hover:bg-white border border-[#0B0B0C]/12 hover:border-[#0B0B0C]/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 px-4 py-2 rounded-full min-h-[44px] shrink-0 cursor-pointer"
+                aria-label="Fechar detalhes do projeto"
+              >
+                Fechar
+                <X
+                  size={18}
+                  className="group-hover:rotate-90 transition-transform duration-300"
+                  strokeWidth={1.4}
+                />
+              </button>
+            </Magnetic>
           </div>
 
           <div
@@ -257,37 +308,39 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
           </div>
 
           <div className="relative z-10 pt-8 lg:pt-0 modal-text-anim">
-            <a
-              href={getWhatsAppUrl(
-                `Olá, William! Vi o projeto "${item.title}" (${item.placement}) no portfólio e gostaria de solicitar um agendamento.`
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-tracking={`modal-cta-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
-              className="w-full bg-[#0B0B0C] text-white py-4 px-7 rounded-full flex justify-between items-center group hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all"
-            >
-              <span className="font-sans text-xs font-semibold uppercase tracking-[0.18em]">
-                Solicitar Agendamento
-              </span>
-              <ArrowRight
-                size={18}
-                className="group-hover:translate-x-2 transition-transform"
-                aria-hidden="true"
-              />
-            </a>
+            <Magnetic strength={0.2} className="w-full">
+              <a
+                href={getWhatsAppUrl(
+                  `Olá, William! Vi o projeto "${item.title}" (${item.placement}) no portfólio e gostaria de solicitar um agendamento.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-tracking={`modal-cta-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+                className="w-full bg-[#0B0B0C] text-white py-4 px-7 rounded-full flex justify-between items-center group hover:bg-[#222226] hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+              >
+                <span className="font-sans text-xs font-semibold uppercase tracking-[0.18em]">
+                  Solicitar Agendamento
+                </span>
+                <ArrowRight
+                  size={18}
+                  className="group-hover:translate-x-1 transition-transform"
+                  aria-hidden="true"
+                />
+              </a>
+            </Magnetic>
           </div>
         </aside>
 
-        {/* RIGHT PANEL: INDEPENDENTLY SCROLLABLE IMAGE STREAM WITH ALTERNATING ORGANIC ROSE AURAS */}
+        {/* RIGHT PANEL: INDEPENDENTLY SCROLLABLE IMAGE STREAM WITH ISOLATED LENIS + ALTERNATING ORGANIC ROSE AURAS */}
         <div
           ref={rightScrollRef}
           data-lenis-prevent
           data-testid="project-detail-right"
           className="lg:w-[64%] w-full lg:h-full lg:overflow-y-auto overscroll-contain bg-[#F4F3F0] relative z-10"
         >
-          <div className="relative min-h-full w-full overflow-x-clip">
+          <div ref={rightContentRef} className="relative min-h-full w-full overflow-x-clip">
             {/* Organic soft-pink granular gradients in opposing positions without vertical overlap seams */}
-            {(item.gallery?.length ?? 0) > 4 ? (
+            {galleryImages.length > 4 ? (
               <>
                 <SectionRoseAura
                   side="right"
@@ -311,62 +364,34 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
               />
             )}
 
-            {item.gallery && item.gallery.length > 0 ? (
-              <div className="relative z-10 p-8 md:p-12 pb-24 lg:pb-16 columns-1 sm:columns-2 gap-8 space-y-8">
-                {item.gallery.map((imgUrl, idx) => (
-                  <button
-                    key={imgUrl + idx}
-                    className="modal-gallery-card w-full relative overflow-hidden cursor-zoom-in group outline-none block text-left break-inside-avoid rounded-lg border border-[#0B0B0C]/10 hover:border-[#0B0B0C]/25 bg-white transition-colors duration-300 will-change-transform"
-                    onClick={() => setActiveImage(imgUrl)}
-                    type="button"
-                    aria-label={`Expandir foto ${idx + 1} da galeria ${item.title}`}
-                  >
-                    <ProgressiveImage
-                      src={imgUrl}
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      alt={`${item.title} gallery image ${idx + 1}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-auto"
-                      imgClassName="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-[#0B0B0C]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
-                      <div className="bg-white/95 border border-[#0B0B0C]/15 px-5 py-2.5 rounded-full transform scale-95 group-hover:scale-100 transition-transform duration-500">
-                        <span className="text-[#0B0B0C] font-mono text-[11px] uppercase tracking-[0.16em] font-medium">
-                          Ampliar
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="relative z-10 p-8 md:p-12 space-y-10 pb-24 lg:pb-16">
+            <div className="relative z-10 p-8 md:p-12 pb-24 lg:pb-16 columns-1 sm:columns-2 gap-8 space-y-8">
+              {galleryImages.map((imgUrl, idx) => (
                 <button
-                  className="modal-gallery-card w-full aspect-[4/5] relative overflow-hidden cursor-zoom-in group outline-none block text-left rounded-lg border border-[#0B0B0C]/10 bg-white will-change-transform"
-                  onClick={() => setActiveImage(item.image)}
+                  key={imgUrl + idx}
+                  className="modal-gallery-card w-full relative overflow-hidden cursor-zoom-in group outline-none block text-left break-inside-avoid rounded-lg border border-[#0B0B0C]/10 hover:border-[#0B0B0C]/25 bg-white transition-colors duration-300 will-change-transform"
+                  onClick={() => setActiveImage(imgUrl)}
                   type="button"
-                  aria-label="Expandir foto principal"
+                  aria-label={`Expandir foto ${idx + 1} da galeria ${item.title}`}
                 >
                   <ProgressiveImage
-                    src={item.image}
-                    sizes="(max-width: 1024px) 100vw, 64vw"
-                    alt={`${item.title} main view`}
+                    src={imgUrl}
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    alt={`${item.title} gallery image ${idx + 1}`}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full"
-                    imgClassName="w-full h-full object-cover origin-center transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-auto"
+                    imgClassName="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105 will-change-transform"
                   />
-                  <div className="absolute inset-0 bg-[#0B0B0C]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                    <div className="bg-white/95 border border-[#0B0B0C]/15 px-5 py-2.5 rounded-full transform scale-95 group-hover:scale-100 transition-transform duration-500">
+                  <div className="absolute inset-0 bg-[#0B0B0C]/0 group-hover:bg-[#0B0B0C]/25 transition-colors duration-500 flex items-center justify-center pointer-events-none z-10">
+                    <div className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 bg-white/95 border border-[#0B0B0C]/15 px-5 py-2.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
                       <span className="text-[#0B0B0C] font-mono text-[11px] uppercase tracking-[0.16em] font-medium">
                         Ampliar
                       </span>
                     </div>
                   </div>
                 </button>
-              </div>
-            )}
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -374,9 +399,11 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ item, onClose }) =
       {activeImage && (
         <Lightbox
           imageSrc={activeImage}
+          gallery={galleryImages}
+          onSelectImage={setActiveImage}
           onClose={() => setActiveImage(null)}
-          onNext={item.gallery && item.gallery.length > 1 ? handleNextImage : undefined}
-          onPrev={item.gallery && item.gallery.length > 1 ? handlePrevImage : undefined}
+          onNext={galleryImages.length > 1 ? handleNextImage : undefined}
+          onPrev={galleryImages.length > 1 ? handlePrevImage : undefined}
         />
       )}
     </div>

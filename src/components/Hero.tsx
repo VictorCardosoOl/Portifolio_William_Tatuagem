@@ -11,6 +11,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { RoseMicroDots } from './RoseMicroDots';
+import { Magnetic } from './ui/Magnetic';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -115,14 +116,16 @@ const Hero: React.FC = () => {
         </div>
         <div className="mt-6 h-[2px] w-1/2 rose-gradient-line ml-auto anim-line"></div>
         <div className="hero-anim-text mt-8 flex justify-end">
-          <button
-            type="button"
-            onClick={handleOpenBooking}
-            className="inline-flex items-center gap-2 bg-[#0B0B0C] text-white px-7 py-3 min-h-[44px] rounded-full font-sans text-xs uppercase tracking-widest font-semibold hover:bg-[#222226] hover:-translate-y-px active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
-            data-tracking="hero-cta-agendamento"
-          >
-            Agendar Sessão
-          </button>
+          <Magnetic strength={0.28}>
+            <button
+              type="button"
+              onClick={handleOpenBooking}
+              className="inline-flex items-center gap-2 bg-[#0B0B0C] text-white px-7 py-3 min-h-[44px] rounded-full font-sans text-xs uppercase tracking-widest font-semibold hover:bg-[#222226] hover:-translate-y-0.5 active:scale-95 transition-all duration-300 whitespace-nowrap cursor-pointer"
+              data-tracking="hero-cta-agendamento"
+            >
+              Agendar Sessão
+            </button>
+          </Magnetic>
         </div>
       </div>
 

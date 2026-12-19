@@ -1,12 +1,16 @@
 'use client';
 
 import React, { useRef, useState, useCallback, useEffect } from 'react';
-import gsap from 'gsap';
+import { AnimatePresence, motion } from 'motion/react';
+import { Menu, X } from 'lucide-react';
 import { useScroll } from '@/context/ScrollContext';
+import { usePageTransition } from './PageTransition';
 import { TEXTOS_GERAIS } from '@/config/data';
 import { useSmartScroll } from '@/hooks/useSmartScroll';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
-import { getMenuOffscreenOffset } from '@/utils/roseTheme';
+import { Magnetic } from './ui/Magnetic';
+import { FlipLink } from './ui/FlipLink';
+import { EASE_CINEMATIC, EASE_EDITORIAL } from '@/utils/motionTokens';
 
 interface MenuItem {
   label: string;
@@ -33,447 +37,248 @@ interface StaggeredMenuProps {
   closeOnClickAway?: boolean;
 }
 
-function getPanelElements(panel: HTMLElement) {
-  return {
-    itemEls: Array.from(panel.querySelectorAll('.sm-panel-itemLabel')),
-    numberEls: Array.from(panel.querySelectorAll('.sm-panel-list[data-numbering] .sm-panel-item')),
-    socialTitle: panel.querySelector('.sm-socials-title'),
-    socialLinks: Array.from(panel.querySelectorAll('.sm-socials-link')),
-  };
-}
-
-function resetPanelElements(panel: HTMLElement) {
-  const { itemEls, numberEls, socialTitle, socialLinks } = getPanelElements(panel);
-  if (itemEls.length) gsap.set(itemEls, { yPercent: 140, rotate: 10 });
-  if (numberEls.length) gsap.set(numberEls, { '--sm-num-opacity': 0 });
-  if (socialTitle) gsap.set(socialTitle, { opacity: 0 });
-  if (socialLinks.length) gsap.set(socialLinks, { y: 25, opacity: 0 });
-}
-
 export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   items,
   socialItems,
   displaySocials = true,
   displayItemNumbering = true,
   position = 'right',
-  colors = ['#1a1a1a', '#333333', '#4d4d4d', '#666666'],
-  accentColor = '#cccccc',
-  isFixed = true,
+  colors = ['#F0B6CA', '#F9DCE6'],
+  accentColor = '#DF86A7',
   onMenuOpen,
   onMenuClose,
   closeOnClickAway = true,
 }) => {
   const [open, setOpen] = useState(false);
-
   const panelRef = useRef<HTMLElement>(null);
-  const preLayersRef = useRef<HTMLDivElement>(null);
-  const preLayerElsRef = useRef<Element[]>([]);
-  const plusHRef = useRef<HTMLSpanElement>(null);
-  const plusVRef = useRef<HTMLSpanElement>(null);
-  const iconRef = useRef<HTMLSpanElement>(null);
-  const textInnerRef = useRef<HTMLSpanElement>(null);
-  const textWrapRef = useRef<HTMLSpanElement>(null);
-  const toggleBtnRef = useRef<HTMLButtonElement>(null);
-  const [textLines, setTextLines] = useState(['Menu', 'Fechar']);
-
   const isVisible = useSmartScroll({ open });
+  const { stopScroll, startScroll } = useScroll();
+  const { navigateToSection } = usePageTransition();
+
   useFocusTrap(panelRef, open);
 
-  const openTlRef = useRef<gsap.core.Timeline | null>(null);
-  const closeTweenRef = useRef<gsap.core.Tween | null>(null);
-  const spinTweenRef = useRef<gsap.core.Tween | null>(null);
-  const textCycleAnimRef = useRef<gsap.core.Tween | null>(null);
-  const busyRef = useRef(false);
+  const openMenu = useCallback(() => {
+    setOpen(true);
+    stopScroll();
+    onMenuOpen?.();
+  }, [stopScroll, onMenuOpen]);
 
-  const { stopScroll, startScroll } = useScroll();
-
-  useEffect(() => {
-    const panel = panelRef.current;
-    const preContainer = preLayersRef.current;
-    const plusH = plusHRef.current;
-    const plusV = plusVRef.current;
-    const icon = iconRef.current;
-    const textInner = textInnerRef.current;
-    if (!panel || !plusH || !plusV || !icon || !textInner) return;
-
-    const preLayers = preContainer ? Array.from(preContainer.querySelectorAll('.sm-prelayer')) : [];
-    preLayerElsRef.current = preLayers;
-
-    const offscreen = getMenuOffscreenOffset(position);
-    gsap.set([panel, ...preLayers], {
-      xPercent: offscreen,
-      visibility: 'hidden',
-    });
-    gsap.set(plusH, { transformOrigin: '50% 50%', rotate: 0 });
-    gsap.set(plusV, { transformOrigin: '50% 50%', rotate: 90 });
-    gsap.set(icon, { rotate: 0, transformOrigin: '50% 50%' });
-    gsap.set(textInner, { yPercent: 0 });
-  }, [position]);
-
-  const buildOpenTimeline = useCallback(() => {
-    const panel = panelRef.current;
-    const layers = preLayerElsRef.current;
-    if (!panel) return null;
-
-    openTlRef.current?.kill();
-    closeTweenRef.current?.kill();
-    closeTweenRef.current = null;
-
-    const { itemEls, numberEls, socialTitle, socialLinks } = getPanelElements(panel);
-    const offscreen = getMenuOffscreenOffset(position);
-    const layerStates = layers.map((layerEl) => ({
-      element: layerEl,
-      startX: offscreen,
-    }));
-    const panelStart = offscreen;
-
-    gsap.set([panel, ...layers], { visibility: 'visible', xPercent: offscreen });
-    resetPanelElements(panel);
-
-    const tl = gsap.timeline({ paused: true });
-
-    layerStates.forEach((layerState, index) => {
-      tl.fromTo(
-        layerState.element,
-        { xPercent: layerState.startX },
-        { xPercent: 0, duration: 0.5, ease: 'power4.out' },
-        index * 0.07
-      );
-    });
-
-    const lastTime = layerStates.length ? (layerStates.length - 1) * 0.07 : 0;
-    const panelInsertTime = lastTime + (layerStates.length ? 0.08 : 0);
-    const panelDuration = 0.65;
-
-    tl.fromTo(
-      panel,
-      { xPercent: panelStart },
-      { xPercent: 0, duration: panelDuration, ease: 'power4.out' },
-      panelInsertTime
-    );
-
-    if (!itemEls.length && !socialTitle && !socialLinks.length) {
-      openTlRef.current = tl;
-      return tl;
-    }
-
-    const itemsStart = panelInsertTime + panelDuration * 0.15;
-    const socialsStart = panelInsertTime + panelDuration * 0.4;
-
-    if (itemEls.length) {
-      tl.to(
-        itemEls,
-        {
-          yPercent: 0,
-          rotate: 0,
-          duration: 1,
-          ease: 'power4.out',
-          stagger: { each: 0.1, from: 'start' },
-        },
-        itemsStart
-      );
-      if (numberEls.length) {
-        tl.to(
-          numberEls,
-          {
-            duration: 0.6,
-            ease: 'power2.out',
-            '--sm-num-opacity': 1,
-            stagger: { each: 0.08, from: 'start' },
-          },
-          itemsStart + 0.1
-        );
-      }
-    }
-
-    if (socialTitle) {
-      tl.to(socialTitle, { opacity: 1, duration: 0.5, ease: 'power2.out' }, socialsStart);
-    }
-    if (socialLinks.length) {
-      tl.to(
-        socialLinks,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-          ease: 'power3.out',
-          stagger: { each: 0.08, from: 'start' },
-          onComplete: () => gsap.set(socialLinks, { clearProps: 'opacity' }),
-        },
-        socialsStart + 0.04
-      );
-    }
-
-    openTlRef.current = tl;
-    return tl;
-  }, [position]);
-
-  const playOpen = useCallback(() => {
-    if (busyRef.current) return;
-    busyRef.current = true;
-    const tl = buildOpenTimeline();
-    if (!tl) {
-      busyRef.current = false;
-      return;
-    }
-    tl.eventCallback('onComplete', () => {
-      busyRef.current = false;
-    });
-    tl.play(0);
-  }, [buildOpenTimeline]);
-
-  const playClose = useCallback(
-    (onCompleteCallback?: () => void) => {
-      openTlRef.current?.kill();
-      openTlRef.current = null;
-
-      const panel = panelRef.current;
-      const layers = preLayerElsRef.current;
-      if (!panel) return;
-
-      const allLayers = [...layers, panel];
-      closeTweenRef.current?.kill();
-      const offscreen = getMenuOffscreenOffset(position);
-      closeTweenRef.current = gsap.to(allLayers, {
-        xPercent: offscreen,
-        duration: 0.32,
-        ease: 'power3.in',
-        overwrite: 'auto',
-        onComplete: () => {
-          gsap.set(allLayers, { visibility: 'hidden' });
-          resetPanelElements(panel);
-          busyRef.current = false;
-          onCompleteCallback?.();
-        },
-      });
-    },
-    [position]
-  );
-
-  const animateIcon = useCallback((opening: boolean) => {
-    const icon = iconRef.current;
-    if (!icon) return;
-    spinTweenRef.current?.kill();
-    spinTweenRef.current = gsap.to(icon, {
-      rotate: opening ? 225 : 0,
-      duration: opening ? 0.8 : 0.35,
-      ease: opening ? 'power4.out' : 'power3.inOut',
-      overwrite: 'auto',
-    });
-  }, []);
-
-  const animateText = useCallback((opening: boolean) => {
-    const inner = textInnerRef.current;
-    if (!inner) return;
-    textCycleAnimRef.current?.kill();
-
-    const currentLabel = opening ? 'Menu' : 'Fechar';
-    const targetLabel = opening ? 'Fechar' : 'Menu';
-    const sequence = [currentLabel, targetLabel, currentLabel, targetLabel, targetLabel];
-    setTextLines(sequence);
-
-    gsap.set(inner, { yPercent: 0 });
-    const lineCount = sequence.length;
-    const finalShift = ((lineCount - 1) / lineCount) * 100;
-    textCycleAnimRef.current = gsap.to(inner, {
-      yPercent: -finalShift,
-      duration: 0.5 + lineCount * 0.07,
-      ease: 'power4.out',
-    });
-  }, []);
+  const closeMenu = useCallback(() => {
+    setOpen(false);
+    startScroll();
+    onMenuClose?.();
+  }, [startScroll, onMenuClose]);
 
   const toggleMenu = useCallback(() => {
-    const nextOpenState = !open;
-    setOpen(nextOpenState);
-    if (nextOpenState) {
-      stopScroll();
-      onMenuOpen?.();
-      playOpen();
-    } else {
-      startScroll();
-      onMenuClose?.();
-      playClose();
-    }
-    animateIcon(nextOpenState);
-    animateText(nextOpenState);
-  }, [
-    open,
-    playOpen,
-    playClose,
-    animateIcon,
-    animateText,
-    onMenuOpen,
-    onMenuClose,
-    stopScroll,
-    startScroll,
-  ]);
-
-  const closeMenu = useCallback(
-    (onCompleteCallback?: () => void) => {
-      if (!open) {
-        onCompleteCallback?.();
-        return;
-      }
-      setOpen(false);
-      startScroll();
-      onMenuClose?.();
-      playClose(onCompleteCallback);
-      animateIcon(false);
-      animateText(false);
-    },
-    [open, playClose, animateIcon, animateText, onMenuClose, startScroll]
-  );
+    if (open) closeMenu();
+    else openMenu();
+  }, [open, openMenu, closeMenu]);
 
   useEffect(() => {
     if (!open) return;
-
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeMenu();
-      }
+      if (e.key === 'Escape') closeMenu();
     };
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (!closeOnClickAway) return;
-      if (
-        panelRef.current &&
-        !panelRef.current.contains(event.target as Node) &&
-        toggleBtnRef.current &&
-        !toggleBtnRef.current.contains(event.target as Node)
-      ) {
-        closeMenu();
-      }
-    };
-
     window.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [closeOnClickAway, open, closeMenu]);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, closeMenu]);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, link: string) => {
+    if (link.startsWith('#')) {
+      e.preventDefault();
+      closeMenu();
+      navigateToSection(link);
+    } else {
+      closeMenu();
+    }
+  };
+
+  const isLeft = position === 'left';
+  const offscreenX = isLeft ? '-100%' : '100%';
 
   return (
     <div
-      className={`staggered-menu-wrapper ${isFixed ? 'fixed-wrapper' : ''}`}
+      className="fixed inset-0 z-[90] pointer-events-none"
       style={accentColor ? ({ '--sm-accent': accentColor } as React.CSSProperties) : undefined}
       data-position={position}
       data-open={open ? 'true' : 'false'}
     >
-      <div ref={preLayersRef} className="sm-prelayers" aria-hidden="true">
-        {colors.slice(0, 4).map((layerColor, index) => (
-          <div
-            key={layerColor + index}
-            className="sm-prelayer"
-            style={{ background: layerColor }}
-          />
-        ))}
-      </div>
-
-      <header
-        className={`staggered-menu-header transition-transform duration-300 ease-in-out ${
-          isVisible ? 'translate-y-0' : '-translate-y-full'
-        }`}
+      {/* SMART SCROLL-AWARE HEADER */}
+      <motion.header
         aria-label="Cabeçalho de navegação"
+        data-testid="smart-navbar"
+        initial={false}
+        animate={{ y: isVisible ? '0%' : '-100%' }}
+        transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
+        className="fixed top-0 left-0 right-0 z-[95] flex items-center justify-between px-6 py-5 md:px-12 md:py-6 pointer-events-none"
       >
-        <button
-          type="button"
-          className="sm-logo"
-          aria-label="Voltar ao topo da página"
-          onClick={() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            closeMenu();
-          }}
-        >
-          <span className="font-serif text-2xl 3xl:text-3xl tracking-widest uppercase select-none font-bold">
-            {TEXTOS_GERAIS.marca.split(' ')[0]}.S
-          </span>
-        </button>
-        <button
-          ref={toggleBtnRef}
-          className="sm-toggle"
-          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={open}
-          aria-controls="staggered-menu-panel"
-          onClick={toggleMenu}
-          type="button"
-        >
-          <span ref={textWrapRef} className="sm-toggle-textWrap" aria-hidden="true">
-            <span ref={textInnerRef} className="sm-toggle-textInner">
-              {textLines.map((textLine, index) => (
-                <span className="sm-toggle-line" key={textLine + index}>
-                  {textLine}
-                </span>
-              ))}
+        <Magnetic strength={0.22} className="pointer-events-auto">
+          <button
+            type="button"
+            className="px-4 py-2 rounded-full bg-white/80 backdrop-blur-xl border border-[#0B0B0C]/10 text-[#0B0B0C] hover:bg-[#0B0B0C] hover:text-white transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer min-h-[44px] flex items-center"
+            aria-label="Voltar ao topo da página"
+            onClick={() => {
+              if (open) closeMenu();
+              navigateToSection('#home');
+            }}
+          >
+            <span className="font-serif text-xl md:text-2xl tracking-widest uppercase select-none font-bold leading-none">
+              {TEXTOS_GERAIS.marca.split(' ')[0].replace(/\.$/, '')}.S
             </span>
-          </span>
-          <span ref={iconRef} className="sm-icon" aria-hidden="true">
-            <span ref={plusHRef} className="sm-icon-line" />
-            <span
-              ref={plusVRef}
-              className="sm-icon-line"
-              style={{ transform: 'translate(-50%, -50%) rotate(90deg)' }}
-            />
-          </span>
-        </button>
-      </header>
+          </button>
+        </Magnetic>
 
-      <aside
-        id="staggered-menu-panel"
-        ref={panelRef}
-        className="staggered-menu-panel"
-        aria-hidden={!open}
-      >
-        <div className="absolute top-0 left-0 right-0 h-[2px] rose-gradient-line" aria-hidden="true" />
-        <div className="sm-panel-inner">
-          <nav aria-label="Navegação principal">
-            <ul
-              className="sm-panel-list"
-              role="list"
-              data-numbering={displayItemNumbering || undefined}
+        <Magnetic strength={0.25} className="pointer-events-auto">
+          <button
+            type="button"
+            onClick={toggleMenu}
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={open}
+            aria-controls="staggered-menu-panel"
+            data-testid="navbar-menu-toggle"
+            className="group inline-flex items-center gap-3 pl-5 pr-2 py-1.5 min-h-[44px] rounded-full bg-white/85 backdrop-blur-xl border border-[#0B0B0C]/15 text-[#0B0B0C] hover:bg-[#0B0B0C] hover:text-white transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer shadow-[0_6px_24px_-12px_rgba(11,11,12,0.18)]"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold select-none">
+              {open ? 'Fechar' : 'Menu'}
+            </span>
+            <span
+              className="w-8 h-8 rounded-full bg-[#0B0B0C] text-white group-hover:bg-white group-hover:text-[#0B0B0C] flex items-center justify-center transition-colors duration-500"
+              aria-hidden="true"
             >
-              {items.map((menuItem, index) => (
-                <li className="sm-panel-itemWrap" key={menuItem.label + index}>
-                  <a
-                    className="sm-panel-item"
-                    href={menuItem.link}
-                    aria-label={menuItem.ariaLabel}
-                    data-index={index + 1}
-                    data-tracking={`menu-principal-${menuItem.label.toLowerCase()}`}
-                    onClick={() => closeMenu()}
-                    tabIndex={open ? 0 : -1}
-                  >
-                    <span className="sm-panel-itemLabel">{menuItem.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          {displaySocials && socialItems && socialItems.length > 0 && (
-            <div className="sm-socials" aria-label="Redes Sociais">
-              <h3 className="sm-socials-title">Redes Sociais</h3>
-              <nav aria-label="Navegação de redes sociais">
-                <ul className="sm-socials-list" role="list">
-                  {socialItems.map((socialItem, index) => (
-                    <li key={socialItem.label + index} className="sm-socials-item">
-                      <a
-                        href={socialItem.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="sm-socials-link"
-                        data-tracking={`menu-social-${socialItem.label.toLowerCase()}`}
-                        tabIndex={open ? 0 : -1}
+              <motion.span
+                animate={{ rotate: open ? 90 : 0 }}
+                transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
+                className="flex items-center justify-center"
+              >
+                {open ? <X size={15} strokeWidth={1.75} /> : <Menu size={15} strokeWidth={1.75} />}
+              </motion.span>
+            </span>
+          </button>
+        </Magnetic>
+      </motion.header>
+
+      {/* TWO-LAYER STAGGERED DRAWER */}
+      <AnimatePresence>
+        {open && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              key="menu-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.5, ease: EASE_EDITORIAL } }}
+              exit={{ opacity: 0, transition: { duration: 0.35, ease: 'easeInOut' } }}
+              onClick={() => {
+                if (closeOnClickAway) closeMenu();
+              }}
+              className="fixed inset-0 z-[91] bg-[#0B0B0C]/40 backdrop-blur-sm pointer-events-auto"
+              aria-hidden="true"
+            />
+
+            {/* Layer 1: Decorative Rear Drag Panel (Soft Rose) */}
+            <motion.div
+              key="menu-prelayer"
+              aria-hidden="true"
+              initial={{ x: offscreenX }}
+              animate={{
+                x: '0%',
+                transition: { duration: 0.6, ease: EASE_CINEMATIC },
+              }}
+              exit={{
+                x: offscreenX,
+                transition: { duration: 0.45, delay: 0.08, ease: EASE_CINEMATIC },
+              }}
+              style={{ backgroundColor: colors[0] || '#F0B6CA' }}
+              className={`fixed top-0 bottom-0 ${isLeft ? 'left-0' : 'right-0'} w-full sm:w-[clamp(340px,46vw,600px)] z-[92] pointer-events-none will-change-transform`}
+            />
+
+            {/* Layer 2: Main Editorial Drawer Panel (0.1s staggered behind Layer 1) */}
+            <motion.aside
+              key="menu-main-panel"
+              id="staggered-menu-panel"
+              ref={panelRef}
+              data-lenis-prevent
+              initial={{ x: offscreenX }}
+              animate={{
+                x: '0%',
+                transition: { duration: 0.6, delay: 0.1, ease: EASE_CINEMATIC },
+              }}
+              exit={{
+                x: offscreenX,
+                transition: { duration: 0.4, ease: EASE_CINEMATIC },
+              }}
+              className={`fixed top-0 bottom-0 ${isLeft ? 'left-0 border-r' : 'right-0 border-l'} w-full sm:w-[clamp(340px,46vw,600px)] h-[100dvh] bg-[#F4F3F0] border-[#0B0B0C]/10 z-[93] pointer-events-auto flex flex-col justify-between px-8 sm:px-12 pt-28 pb-10 overflow-y-auto overscroll-contain will-change-transform`}
+            >
+              <div className="absolute top-0 left-0 right-0 h-[2px] rose-gradient-line" aria-hidden="true" />
+
+              <nav aria-label="Navegação principal" className="my-auto">
+                <ul className="flex flex-col gap-1.5 md:gap-2.5" role="list">
+                  {items.map((menuItem, index) => (
+                    <li key={menuItem.label + index} className="overflow-hidden px-2 -mx-2 py-1">
+                      <motion.div
+                        initial={{ y: '100%' }}
+                        animate={{
+                          y: '0%',
+                          transition: {
+                            duration: 0.8,
+                            delay: 0.3 + index * 0.08,
+                            ease: EASE_EDITORIAL,
+                          },
+                        }}
+                        exit={{
+                          y: '100%',
+                          transition: { duration: 0.28, ease: 'easeIn' },
+                        }}
                       >
-                        {socialItem.label}
-                      </a>
+                        <a
+                          href={menuItem.link}
+                          aria-label={menuItem.ariaLabel}
+                          data-tracking={`menu-principal-${menuItem.label.toLowerCase()}`}
+                          onClick={(e) => handleLinkClick(e, menuItem.link)}
+                          className="group relative inline-flex items-baseline gap-4 py-1 text-[#0B0B0C]/65 hover:text-[#0B0B0C] focus-visible:!outline-none focus-visible:text-[#0B0B0C] focus-visible:pl-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:pl-8 md:hover:pl-12 cursor-pointer"
+                        >
+                          {displayItemNumbering && (
+                            <span className="font-mono text-[11px] tracking-[0.16em] text-[#DF86A7] font-semibold tabular-nums opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500">
+                              {String(index + 1).padStart(2, '0')}
+                            </span>
+                          )}
+                          <span className="font-serif italic font-light uppercase tracking-tight leading-[1.05] text-[clamp(2rem,5.5vh,4.2rem)]">
+                            {menuItem.label}
+                          </span>
+                        </a>
+                      </motion.div>
                     </li>
                   ))}
                 </ul>
               </nav>
-            </div>
-          )}
-        </div>
-      </aside>
+
+              {displaySocials && socialItems && socialItems.length > 0 && (
+                <div className="pt-6 border-t border-[#0B0B0C]/10 flex flex-col gap-3">
+                  <span className="font-mono text-[10px] tracking-[0.16em] uppercase font-medium text-[#55555E]">
+                    Redes Sociais
+                  </span>
+                  <ul className="flex flex-wrap items-center gap-6" role="list">
+                    {socialItems.map((socialItem, index) => (
+                      <li key={socialItem.label + index}>
+                        <Magnetic strength={0.2}>
+                          <FlipLink
+                            href={socialItem.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            dataTracking={`menu-social-${socialItem.label.toLowerCase()}`}
+                            className="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#0B0B0C] hover:text-[#DF86A7] transition-colors"
+                          >
+                            {socialItem.label}
+                          </FlipLink>
+                        </Magnetic>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

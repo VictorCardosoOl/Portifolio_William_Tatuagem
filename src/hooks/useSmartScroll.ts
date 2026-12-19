@@ -1,59 +1,78 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { computeNavbarVisibility } from '@/utils/motionTokens';
 
 interface UseSmartScrollOptions {
   open: boolean;
-  threshold?: number;
 }
 
 /**
- * Hook otimizado com requestAnimationFrame para ocultar/exibir a navbar conforme a direção do scroll.
+ * Heavy Luxury scroll-aware navbar visibility hook:
+ * - Auto-hides inside Hero (< 80% viewport height) and when scrolling down.
+ * - Reappears smoothly when scrolling up.
+ * - Mouse proximity trigger: clientY <= 80 reveals navbar immediately.
  */
-export function useSmartScroll({ open, threshold = 50 }: UseSmartScrollOptions): boolean {
-  const [isVisible, setIsVisible] = useState(true);
+export function useSmartScroll({ open }: UseSmartScrollOptions): boolean {
+  const [isVisible, setIsVisible] = useState(false);
+  const pointerYRef = useRef<number | null>(null);
+  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-    let isTicking = false;
+    if (typeof window === 'undefined') return;
+    lastScrollYRef.current = window.scrollY;
 
-    const updateNavbar = () => {
-      const currentScrollY = window.scrollY;
+    const isTouchViewport = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
 
-      if (open) {
-        setIsVisible(true);
-        isTicking = false;
-        return;
-      }
-
-      if (currentScrollY < threshold) {
-        setIsVisible(true);
-      } else if (currentScrollY > lastScrollY) {
-        setIsVisible(false);
-      } else {
-        setIsVisible(true);
-      }
-
-      lastScrollY = currentScrollY;
-      isTicking = false;
+    const evaluate = (scrollY: number, prevScrollY: number) => {
+      const next = computeNavbarVisibility({
+        scrollY,
+        prevScrollY,
+        innerHeight: window.innerHeight,
+        pointerY: pointerYRef.current,
+        isOpen: open,
+        isTouchViewport,
+      });
+      setIsVisible(next);
     };
 
+    evaluate(window.scrollY, window.scrollY);
+
+    let isTicking = false;
     const onScroll = () => {
-      if (!isTicking) {
-        window.requestAnimationFrame(updateNavbar);
-        isTicking = true;
+      if (isTicking) return;
+      isTicking = true;
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        evaluate(currentY, lastScrollYRef.current);
+        lastScrollYRef.current = currentY;
+        isTicking = false;
+      });
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      const wasNearTop = pointerYRef.current !== null && pointerYRef.current <= 80;
+      const isNearTop = e.clientY <= 80;
+      pointerYRef.current = e.clientY;
+      if (wasNearTop !== isNearTop) {
+        evaluate(window.scrollY, lastScrollYRef.current);
       }
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [open, threshold]);
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
 
-  return isVisible;
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('mousemove', onMouseMove);
+    };
+  }, [open]);
+
+  return open ? true : isVisible;
 }
 
 /**
  * Hook reutilizável e throttled via RAF para detectar se o scroll ultrapassou um limite em pixels.
  */
-export function useScrollThreshold(threshold = 80): boolean {
+export function useScrollThreshold(threshold = 500): boolean {
   const [isPastThreshold, setIsPastThreshold] = useState(false);
 
   useEffect(() => {

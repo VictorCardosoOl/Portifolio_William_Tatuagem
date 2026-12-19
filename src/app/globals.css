@@ -5,6 +5,8 @@
 
 :root {
   color-scheme: light;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinematic: cubic-bezier(0.76, 0, 0.24, 1);
   --paper-alabaster: #F4F3F0;
   --surface-card: #FFFFFF;
   --surface-subtle: #EAE8E2;
@@ -18,6 +20,20 @@
   --rose-stronger: #DF86A7;
   --rose-gradient: linear-gradient(90deg, #F9DCE6 0%, #F0B6CA 52%, #DF86A7 100%);
   --rose-gradient-v: linear-gradient(180deg, #F9DCE6 0%, #F0B6CA 52%, #DF86A7 100%);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 .rose-gradient-line {
@@ -49,8 +65,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(11, 11, 12, 0.22);
-  border-radius: 3px;
+  background: rgba(11, 11, 12, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 11, 12, 0.6);
 }
 
 .sticky-title {
@@ -58,19 +77,55 @@ body {
   top: 20vh;
 }
 
-/* Granulação fina de filme / risografia editorial leve */
-.noise-bg {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 90;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
+/* Stepped low-cost film grain animation (zero SVG feTurbulence) */
+@keyframes filmNoise {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-3%, 2%, 0);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0);
+  }
+  75% {
+    transform: translate3d(-2%, -1%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes orbPulseSlow {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.045;
+  }
+  50% {
+    transform: scale(1.08) translate3d(-2%, 2%, 0);
+    opacity: 0.065;
+  }
+}
+
+.grain-texture-layer {
+  animation: filmNoise 2s steps(4) infinite;
+}
+
+.orb-pulse-slow {
+  animation: orbPulseSlow 8s ease-in-out infinite;
+}
+
+.orb-pulse-slower {
+  animation: orbPulseSlow 10s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-texture-layer,
+  .orb-pulse-slow,
+  .orb-pulse-slower {
+    animation: none;
+  }
 }
 
 .will-change-transform {
