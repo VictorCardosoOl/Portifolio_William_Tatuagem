@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { normalizeImageUrl } from './ProgressiveImage';
+import { SectionRoseAura } from './SectionRoseAura';
 
 interface LightboxProps {
   imageSrc: string;
@@ -65,7 +66,9 @@ export const Lightbox: React.FC<LightboxProps> = ({ imageSrc, onClose, onNext, o
     <div
       ref={containerRef}
       tabIndex={-1}
-      className="fixed inset-0 z-[110] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 md:p-12 transition-opacity duration-300 ease-out outline-none"
+      data-lenis-prevent
+      data-testid="gallery-lightbox"
+      className="fixed inset-0 z-[110] bg-[#F4F3F0]/98 backdrop-blur-md flex items-center justify-center p-4 md:p-12 transition-opacity duration-300 ease-out outline-none overscroll-contain overflow-hidden"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -74,8 +77,12 @@ export const Lightbox: React.FC<LightboxProps> = ({ imageSrc, onClose, onNext, o
         e.stopPropagation();
       }}
     >
+      {/* Matching Archival Editorial Light granular rose aura */}
+      <SectionRoseAura side="right" flipY={false} opacityClassName="opacity-[0.75]" />
+      <div className="absolute top-0 left-0 right-0 h-[2px] rose-gradient-line z-50" aria-hidden="true" />
+
       {scale !== 1 && (
-        <div className="absolute top-6 left-1/2 -translate-x-1/2 text-white/50 text-xs font-mono bg-white/10 px-3 py-1 rounded-full z-50">
+        <div className="absolute top-6 left-1/2 -translate-x-1/2 text-[#0B0B0C] text-xs font-mono tracking-[0.14em] uppercase bg-white/95 border border-[#0B0B0C]/15 px-4 py-1.5 rounded-full z-50 tabular-nums">
           Zoom: {Math.round(scale * 100)}%
         </div>
       )}
@@ -85,11 +92,11 @@ export const Lightbox: React.FC<LightboxProps> = ({ imageSrc, onClose, onNext, o
           e.stopPropagation();
           onClose();
         }}
-        className="absolute top-6 right-6 text-white hover:text-gray-300 transition-colors p-3 z-50 bg-white/10 hover:bg-white/20 rounded-full border border-white/10 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-white cursor-pointer"
+        className="absolute top-6 right-6 w-12 h-12 text-[#0B0B0C] hover:text-white transition-colors z-50 bg-white/95 hover:bg-[#0B0B0C] rounded-full border border-[#0B0B0C]/15 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#0B0B0C] cursor-pointer"
         aria-label="Fechar visualizador de imagem"
         type="button"
       >
-        <X size={24} strokeWidth={1.5} />
+        <X size={22} strokeWidth={1.5} />
       </button>
 
       {onPrev && (
@@ -99,15 +106,15 @@ export const Lightbox: React.FC<LightboxProps> = ({ imageSrc, onClose, onNext, o
             onPrev();
           }}
           type="button"
-          className="absolute left-6 text-white hover:text-gray-300 transition-colors p-3 z-50 bg-white/10 hover:bg-white/20 rounded-full border border-white/10 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-white cursor-pointer"
+          className="absolute left-6 w-12 h-12 text-[#0B0B0C] hover:text-white transition-colors z-50 bg-white/95 hover:bg-[#0B0B0C] rounded-full border border-[#0B0B0C]/15 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#0B0B0C] cursor-pointer"
           aria-label="Imagem anterior"
         >
-          <ChevronLeft size={32} strokeWidth={1.5} />
+          <ChevronLeft size={26} strokeWidth={1.5} />
         </button>
       )}
 
       <div
-        className="relative max-w-full max-h-full flex items-center justify-center overflow-visible"
+        className="relative z-10 max-w-full max-h-full flex items-center justify-center overflow-visible"
         onClick={(e) => e.stopPropagation()}
         onWheel={handleWheel}
       >
@@ -123,7 +130,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ imageSrc, onClose, onNext, o
             cursor: scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in',
             transition: isDragging ? 'none' : 'transform 0.1s ease-out',
           }}
-          className="max-w-[90vw] max-h-[85vh] object-contain shadow-2xl select-none"
+          className="max-w-[88vw] max-h-[84vh] object-contain rounded-lg border border-[#0B0B0C]/10 bg-white select-none"
           draggable={false}
         />
       </div>
@@ -135,10 +142,10 @@ export const Lightbox: React.FC<LightboxProps> = ({ imageSrc, onClose, onNext, o
             onNext();
           }}
           type="button"
-          className="absolute right-6 text-white hover:text-gray-300 transition-colors p-3 z-50 bg-white/10 hover:bg-white/20 rounded-full border border-white/10 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-white cursor-pointer"
+          className="absolute right-6 w-12 h-12 text-[#0B0B0C] hover:text-white transition-colors z-50 bg-white/95 hover:bg-[#0B0B0C] rounded-full border border-[#0B0B0C]/15 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#0B0B0C] cursor-pointer"
           aria-label="Próxima imagem"
         >
-          <ChevronRight size={32} strokeWidth={1.5} />
+          <ChevronRight size={26} strokeWidth={1.5} />
         </button>
       )}
     </div>
